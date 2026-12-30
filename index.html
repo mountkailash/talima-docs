@@ -59,7 +59,7 @@
     <tr><td>Favicon</td><td>32 x 32px .png</td></tr>
   </tbody>
 </table></div>
-<p>To keep the important part of an image visible when it is cropped, select the image in the editor and set its focal point.</p>
+<p>To keep the important part of an image visible when it is cropped, select the image in the editor and set its focal point. For a product photo, go to <strong>Content &gt; Files</strong>, click the photo, then click the part that must stay visible, and save.</p>
 
 <h2 id="product-details">Product details</h2>
 <p>Sizes, lead times and other facts are stored in product metafields, so you enter them once and the theme shows them on product cards, the product page, the spec sheet and the room schedule. All of them are optional, and anything you leave empty is hidden. Start with <strong>Width</strong> and <strong>Height</strong>: they are needed to show products <a href="#true-scale">at true scale</a>.</p>
@@ -181,6 +181,7 @@
 <p>Go to <strong>Content &gt; Menus</strong>. Drag one menu item under another to create a submenu. Menus can have up to three levels.</p>
 <h3>Add an image to a submenu</h3>
 <p>Select the <strong>Header</strong> and add a <strong>Main menu image</strong> block. In <strong>Main menu item</strong>, enter the name of a menu item that has a submenu, spelled exactly as in the menu.</p>
+<p>The account icon opens a window where customers sign in and find their orders and profile. Shopify provides this window, and it uses the fonts and colors of your theme. In the settings of the <strong>Header</strong> you can choose another <strong>Customer account menu</strong> for it. To hide the icon, turn off sign-in links in your store under <strong>Settings &gt; Customer accounts</strong>.</p>
 <h3>Search</h3>
 <p>Under <strong>Collections</strong>, choose up to four collections to show before a customer starts typing. The first collections of your store are used when this is empty. The empty cart, the search page and the page for wrong addresses work the same way.</p>
 <h3>Footer</h3>
@@ -189,7 +190,7 @@
 
 <h2 id="collections">Collections and search</h2>
 <p>Above its heading, a collection page links to the collections next to it in your main menu. When Lighting, Seating and Tables are below Shop in the menu, for example, customers go from one to the next without opening the menu. A collection with its own submenu shows the links of that submenu. In the Collection section you can choose another menu under <strong>Links to other collections</strong>, or clear it to hide the links.</p>
-<p>Choose which filters to show in the free Shopify Search &amp; Discovery app. Product metafields such as Material and Finish can be used as filters. In the editor, choose whether filters are <strong>Next to the products</strong> or <strong>In a drawer</strong> on large screens, and whether customers can switch between <strong>Grid</strong>, <strong>List</strong> and <strong>To scale</strong>.</p>
+<p>Choose which filters to show in the free Shopify Search &amp; Discovery app. Product metafields such as Material and Finish can be used as filters. In the editor, choose whether filters are <strong>Next to the products</strong> or <strong>In a drawer</strong> on large screens, and whether customers can switch between <strong>Grid</strong>, <strong>List</strong> and <strong>To scale</strong>. To scale and the space check appear when at least one product on the page has a width and a height.</p>
 <p>A product card shows up to three photos. Customers swipe through them, or move the pointer across the card.</p>
 <p>Products show one label at a time: Sold out, Sale, or New. To show New, add the tag <code>new</code> to the product. Products with several prices show the lowest and highest price.</p>
 <p>The bottom of each card says whether the product can be ordered. The theme takes this from the inventory of the product:</p>
@@ -274,7 +275,7 @@
 
 <h2 id="faq">Frequently asked questions</h2>
 <details><summary>Why is a product detail not showing?</summary><p>Check that the namespace and key are exactly <code>specifications.</code> followed by the key in the <a href="#product-details">table</a>. A field called <code>custom.width</code> is not used by the theme. Also check that the block is not hidden in the editor.</p></details>
-<details><summary>Why is a product not shown to scale?</summary><p>The drawing needs both a width and a height. Depth is optional. For product cards, also turn on Show the product to scale after its photos in Theme settings &gt; Product cards.</p></details>
+<details><summary>Why is a product not shown to scale?</summary><p>The drawing needs both a width and a height. Depth is optional. For product cards, also turn on Show the product to scale after its photos in Theme settings &gt; Product cards. On a collection page where no product has a size, To scale and Check your space stay hidden.</p></details>
 <details><summary>Why does a lamp stand on the floor in the drawing?</summary><p>Its product type does not say where it belongs. Fill in the <a href="#true-scale">Mounting field</a>.</p></details>
 <details><summary>Why does a drawing look stretched or too small?</summary><p>The picture has empty space around the product, or its shape does not match the width and height you entered. Crop the picture close to the product and check both numbers.</p></details>
 <details><summary>Why do all my project pages show the same photo?</summary><p>They share one template. <a href="#projects">Create a template for each project.</a></p></details>
