@@ -3,299 +3,380 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Talima documentation</title>
-  <meta name="description" content="How to set up and use Talima, a Shopify theme for furniture, lighting and contract suppliers.">
+  <title>Talima setup guide</title>
+  <meta name="description" content="Set up your Shopify store with the theme Talima, step by step: what you need, what each step is for, and how to do it. No code needed.">
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="site-header"><div><strong>Talima</strong><a href="index.html" aria-current="page">Documentation</a><a href="support.html">Support</a></div></header>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div><a class="brand" href="index.html">Talima</a><nav aria-label="Help pages"><a href="index.html" aria-current="page">Setup guide</a><a href="features.html">Features</a><a href="reference.html">Reference</a><a href="questions.html">Questions</a><a href="support.html">Support</a></nav></div></header>
 <div class="layout">
-<nav class="contents" aria-label="Contents"><ol>
-  <li><a href="#start">Get started</a></li>
-  <li><a href="#product-details">Product details</a></li>
-  <li><a href="#true-scale">Products at true scale</a></li>
-  <li><a href="#product-page">Product page</a></li>
-  <li><a href="#spec-sheet">Spec sheet</a></li>
-  <li><a href="#rooms">Room schedule and cart</a></li>
-  <li><a href="#finishes">Finish library</a></li>
-  <li><a href="#projects">Project pages</a></li>
-  <li><a href="#quick-order">Quick order</a></li>
-  <li><a href="#trade">Trade customers</a></li>
-  <li><a href="#header">Header, menu and footer</a></li>
-  <li><a href="#collections">Collections and search</a></li>
-  <li><a href="#sections">Sections</a></li>
-  <li><a href="#custom-section">Build your own section</a></li>
-  <li><a href="#settings">Theme settings</a></li>
-  <li><a href="#languages">Languages and wording</a></li>
-  <li><a href="#updates">Updates and code changes</a></li>
-  <li><a href="#faq">Frequently asked questions</a></li>
-  <li><a href="#support">Support policy</a></li>
-</ol></nav>
-<main>
-<h1>Talima documentation</h1>
-<p>Talima is a theme for stores that sell furniture, lighting and materials to businesses as well as homes. It draws every product at its real size, shows finishes and lead times clearly, and lets customers plan an order room by room.</p>
+<nav aria-label="On this page">
+<details class="contents" open>
+  <summary>On this page</summary>
+  <ol>
+    <li><a href="#how-it-works">How Talima works</a></li>
+    <li><a href="#what-you-need">What you need</a></li>
+    <li><a href="#step-1">1. Open the theme</a></li>
+    <li><a href="#step-2">2. Add your logo, colors and fonts</a></li>
+    <li><a href="#step-3">3. Add your products</a></li>
+    <li><a href="#step-4">4. Create the product fields</a></li>
+    <li><a href="#step-5">5. Enter sizes and lead times</a></li>
+    <li><a href="#step-6">6. Add a drawing of each product</a></li>
+    <li><a href="#step-7">7. Check the product page</a></li>
+    <li><a href="#step-8">8. Group your products and build the menu</a></li>
+    <li><a href="#step-9">9. Arrange the home page</a></li>
+    <li><a href="#step-10">10. Add the special pages</a></li>
+    <li><a href="#step-11">11. Complete your store settings</a></li>
+    <li><a href="#step-12">12. Test and publish</a></li>
+    <li><a href="#checklist">Your checklist</a></li>
+  </ol>
+</details>
+</nav>
+<script>if (matchMedia("(max-width: 56rem)").matches) document.querySelector(".contents").open = false;</script>
+<main id="main">
+<h1>Set up your store with Talima</h1>
+<p class="lead">This guide leads you from the new theme to a finished store, one step at a time. You do not need any code.</p>
+<p>Do the steps in this order. Skip whatever your store does not need: you can come back at any time. If you want to know what a single feature is good for, look at <a href="features.html">Features</a>.</p>
 
-<h2 id="start">Get started</h2>
-<ol>
-  <li>In your Shopify admin, go to <strong>Online Store &gt; Themes</strong>. Find Talima in your theme library and select <strong>Customize</strong>.</li>
-  <li>Open <strong>Theme settings</strong>. Add your logo and favicon, then choose your colors, fonts and units.</li>
-  <li>Select the <strong>Header</strong> and choose your main menu.</li>
-  <li>Add images and text to the home page sections. Sections you do not need can be hidden or removed.</li>
-  <li>Add <a href="#product-details">product details</a>. Width and height matter most, because the theme uses them to draw your products.</li>
-  <li>Create the pages you want: <a href="#finishes">Finishes</a>, <a href="#projects">projects</a>, <a href="#quick-order">Quick order</a> and Contact.</li>
-  <li>Preview your store on a phone and a computer, then select <strong>Publish</strong>.</li>
-</ol>
-<h3>Create a page with its own template</h3>
-<p>Go to <strong>Online Store &gt; Pages</strong> and add a page. Under <strong>Template</strong>, choose <code>contact</code>, <code>finishes</code>, <code>project</code> or <code>quick-order</code>. Templates of an unpublished theme appear in this list only after you publish the theme.</p>
-<h3>Image sizes</h3>
-<div class="table"><table>
-  <thead><tr><th>Image</th><th>Recommended size</th></tr></thead>
+<h2 id="how-it-works">How Talima works</h2>
+<p>You enter the facts about a product once: how large it is, when it ships, what it is made of. Talima then shows each fact wherever your customers need it: on the product card, on the product page, on the spec sheet and in the cart.</p>
+<div class="marked">
+  <div>
+    <img src="images/card.webp" width="586" height="1150" alt="A product card with a photo of a yellow lounge chair, its name, price, type, size, lead time and availability" loading="lazy">
+    <span class="mark" style="left: 88%; top: 8%" aria-hidden="true">1</span>
+    <span class="mark" style="left: 65.5%; top: 68.5%" aria-hidden="true">2</span>
+    <span class="mark" style="left: 44%; top: 72.6%" aria-hidden="true">3</span>
+    <span class="mark" style="left: 62%; top: 78.6%" aria-hidden="true">4</span>
+    <span class="mark" style="left: 68%; top: 82.6%" aria-hidden="true">5</span>
+    <span class="mark" style="left: 42%; top: 95.6%" aria-hidden="true">6</span>
+  </div>
+  <div>
+    <p>These facts appear on every product card:</p>
+    <ol class="legend">
+      <li><span><strong>Photos</strong> come from the media of the product. The last picture shows the product next to a person.</span></li>
+      <li><span><strong>Name and price</strong> come from the product.</span></li>
+      <li><span><strong>Type</strong> comes from the product, too.</span></li>
+      <li><span><strong>Size</strong> comes from the fields Width, Depth and Height, which you create in <a href="#step-4">step 4</a>.</span></li>
+      <li><span><strong>Lead time</strong> comes from a field of the same name.</span></li>
+      <li><span><strong>Availability</strong> comes from the inventory of the product.</span></li>
+    </ol>
+  </div>
+</div>
+<p>A fact that you leave empty is not shown. So you can start small and add more later.</p>
+
+<h2 id="what-you-need">What you need</h2>
+<p>Everything in the first list belongs in a finished store. The second list brings out all that Talima can do.</p>
+<h3>To open your store</h3>
+<div class="table" tabindex="0" role="region" aria-label="What you need to open your store"><table>
+  <thead><tr><th scope="col">You prepare</th><th scope="col">Your customers get</th></tr></thead>
   <tbody>
-    <tr><td>Image with title block, Slideshow, Shop the room</td><td>2400 x 1600px</td></tr>
-    <tr><td>Product images</td><td>2000px wide, all with the same shape</td></tr>
-    <tr><td>Product drawings</td><td>1000px wide, with a transparent or white background, cropped close to the product</td></tr>
-    <tr><td>Collection images</td><td>1600px wide</td></tr>
-    <tr><td>Materials and finishes</td><td>1200px wide</td></tr>
-    <tr><td>Favicon</td><td>32 x 32px .png</td></tr>
+    <tr><th scope="row"><a href="#step-2">Your logo</a></th><td>Your brand at the top and at the bottom of every page.</td></tr>
+    <tr><th scope="row"><a href="#step-3">Photos of every product</a></th><td>Sharp pictures on every screen. Use photos that are 2000 pixels wide and all have the same shape.</td></tr>
+    <tr><th scope="row"><a href="#step-3">The type of every product</a>, such as Pendant light or Lounge chair</th><td>A clear label. It also tells the theme that a pendant light hangs and a chair stands on the floor.</td></tr>
+    <tr><th scope="row"><a href="#step-5">Width, depth and height</a></th><td>Products drawn at their real size, drawings with measurements, and the answer to "Will it fit?".</td></tr>
+    <tr><th scope="row"><a href="#step-5">The lead time</a>, such as 4 to 6 weeks</th><td>The answer to "When will it arrive?" on the card, the product page, the spec sheet and the room schedule.</td></tr>
+    <tr><th scope="row"><a href="#step-8">Collections and a menu</a></th><td>A short way to the right product.</td></tr>
+    <tr><th scope="row"><a href="#step-11">Your store policies</a></th><td>Clear rules for shipping, returns and privacy on every page.</td></tr>
   </tbody>
 </table></div>
-<p>To keep the important part of an image visible when it is cropped, select the image in the editor and set its focal point. For a product photo, go to <strong>Content &gt; Files</strong>, click the photo, then click the part that must stay visible, and save.</p>
-
-<h2 id="product-details">Product details</h2>
-<p>Sizes, lead times and other facts are stored in product metafields, so you enter them once and the theme shows them on product cards, the product page, the spec sheet and the room schedule. All of them are optional, and anything you leave empty is hidden. Start with <strong>Width</strong> and <strong>Height</strong>: they are needed to show products <a href="#true-scale">at true scale</a>.</p>
-<h3>Add the fields</h3>
-<ol>
-  <li>Go to <strong>Settings &gt; Metafields and metaobjects &gt; Products</strong>. In some stores this is called <strong>Custom data</strong>.</li>
-  <li>Select <strong>Add definition</strong> and enter the name from the table.</li>
-  <li>Change the suggested <code>custom.</code> to <code>specifications.</code> so that it matches the table exactly. It cannot be changed after you save.</li>
-  <li>Choose the type, then save.</li>
-</ol>
-<div class="table"><table>
-  <thead><tr><th>Name</th><th>Namespace and key</th><th>Type</th></tr></thead>
+<h3>For the full effect</h3>
+<div class="table" tabindex="0" role="region" aria-label="What you need for the full effect"><table>
+  <thead><tr><th scope="col">You prepare</th><th scope="col">Your customers get</th></tr></thead>
   <tbody>
-    <tr><td>Width</td><td><code>specifications.width</code></td><td>Dimension</td></tr>
-    <tr><td>Depth</td><td><code>specifications.depth</code></td><td>Dimension</td></tr>
-    <tr><td>Height</td><td><code>specifications.height</code></td><td>Dimension</td></tr>
-    <tr><td>Lead time</td><td><code>specifications.lead_time</code></td><td>Single line text</td></tr>
-    <tr><td>Material</td><td><code>specifications.material</code></td><td>Single line text</td></tr>
-    <tr><td>Finish</td><td><code>specifications.finish</code></td><td>Single line text</td></tr>
-    <tr><td>Lumens</td><td><code>specifications.lumens</code></td><td>Single line text</td></tr>
-    <tr><td>Color temperature</td><td><code>specifications.color_temperature</code></td><td>Single line text</td></tr>
-    <tr><td>Certification</td><td><code>specifications.certification</code></td><td>Single line text</td></tr>
-    <tr><td>Mounting</td><td><code>specifications.mounting</code></td><td>Single line text</td></tr>
-    <tr><td>Drawing</td><td><code>specifications.drawing</code></td><td>File, one image</td></tr>
-    <tr><td>Downloads</td><td><code>specifications.downloads</code></td><td>File, list of files</td></tr>
+    <tr><th scope="row"><a href="#step-6">A drawing of every product</a></th><td>Your real product in all drawings instead of a plain box. You can make it from a photo.</td></tr>
+    <tr><th scope="row"><a href="reference.html#fields">Material, finish and other facts</a></th><td>A complete list of specifications, on the product page and on the spec sheet.</td></tr>
+    <tr><th scope="row"><a href="features.html#downloads">Files</a>, such as assembly instructions</th><td>Downloads on the product page.</td></tr>
+    <tr><th scope="row"><a href="features.html#swatches">Colors or pictures for your options</a></th><td>Small samples they can click, instead of a list of words.</td></tr>
+    <tr><th scope="row"><a href="features.html#finish-library">Photos of your materials</a> with names and codes</th><td>A finish library with filters.</td></tr>
+    <tr><th scope="row"><a href="features.html#projects">Photos and facts of finished projects</a></th><td>Proof that your products work in real rooms.</td></tr>
+    <tr><th scope="row"><a href="features.html#companies">Companies and their prices</a>, if you sell to businesses</th><td>Company prices, lower prices for larger quantities, and quick ordering.</td></tr>
   </tbody>
 </table></div>
-<p>If you do not know the separate measurements, add a single line text field with the key <code>specifications.dimensions</code>, for example <code>90 x 60 x 75 cm</code>. It is shown when width and height are empty.</p>
-<h3>Fill in the fields</h3>
-<p>Open a product and scroll to <strong>Metafields</strong>. To fill in many products at once, select them in the product list and use <strong>Bulk edit</strong>.</p>
+<p>Talima does not need an app. Two free apps by Shopify go well with it: <a href="https://apps.shopify.com/search-and-discovery" rel="nofollow">Search &amp; Discovery</a> for filters and matching products, and <a href="https://apps.shopify.com/translate-and-adapt" rel="nofollow">Translate &amp; Adapt</a> for more languages.</p>
 
-<h2 id="true-scale">Products at true scale</h2>
-<p>Talima draws your products at their real size, so customers can judge them before they order. A product needs two fields for this: <strong>Width</strong> and <strong>Height</strong>. Products without them are shown as usual, without a drawing.</p>
-<p>You find the drawings in these places:</p>
+<section class="step">
+<h2 id="step-1"><span class="number">Step 1</span> Open the theme</h2>
+<p class="why">The theme editor shows your store while you work. Customers see nothing of your changes until you publish the theme in the last step.</p>
+<ol>
+  <li>In your Shopify admin, go to <strong>Online Store &gt; Themes</strong>.</li>
+  <li>Find Talima and select <strong>Edit theme</strong>. In some stores this button is called <strong>Customize</strong>.</li>
+</ol>
+<p>Four places in the editor are all you need:</p>
+<div class="marked is-wide">
+  <div>
+    <img src="images/editor.svg" width="1000" height="580" alt="A simple drawing of the theme editor: a list of sections on the left, a preview of the store beside it, and a bar with buttons above" loading="lazy">
+    <span class="mark" style="left: 26.5%; top: 48%" aria-hidden="true">1</span>
+    <span class="mark" style="left: 13.8%; top: 5.2%" aria-hidden="true">2</span>
+    <span class="mark" style="left: 64.2%; top: 5.2%" aria-hidden="true">3</span>
+    <span class="mark" style="left: 85.3%; top: 5.2%" aria-hidden="true">4</span>
+  </div>
+  <ol class="legend">
+    <li><span><strong>The list</strong> shows the sections of the page. Select one to change its texts, pictures and settings.</span></li>
+    <li><span><strong>Theme settings</strong>, the gear icon, apply to the whole store: logo, colors, fonts.</span></li>
+    <li><span><strong>The menu at the top</strong> takes you to another page, such as Products or Collections.</span></li>
+    <li><span><strong>Save</strong> keeps your changes.</span></li>
+  </ol>
+</div>
+</section>
+
+<section class="step">
+<h2 id="step-2"><span class="number">Step 2</span> Add your logo, colors and fonts</h2>
+<p class="why">These settings change every page at once. Do them first, and everything that follows already looks like your brand.</p>
+<ol>
+  <li>Go to <strong>Theme settings &gt; Logo and favicon</strong> and choose your logo. If it is dark, add a light one under <strong>Logo for dark backgrounds</strong>: the footer uses it. The favicon is the small picture in the browser tab.</li>
+  <li>Go to <strong>Colors</strong>. Talima has one palette of ten colors. Change a color there, and every part of the store that uses it changes, too.</li>
+  <li>Go to <strong>Typography</strong> and choose a font for the headings and one for the text.</li>
+</ol>
+<div class="pair">
+  <figure><img src="images/palette-warm.webp" width="700" height="1428" alt="The home page in the warm colors that come with the theme" loading="lazy"><figcaption>The colors that come with the theme</figcaption></figure>
+  <figure><img src="images/palette-cool.webp" width="700" height="1428" alt="The same home page in cool blue and green colors" loading="lazy"><figcaption>The same page after changing only the palette</figcaption></figure>
+</div>
+<p class="done"><span><strong>Finished when</strong> your logo is at the top of the page and every text is easy to read on its background.</span></p>
+</section>
+
+<section class="step">
+<h2 id="step-3"><span class="number">Step 3</span> Add your products</h2>
+<p class="why">Photos, type and price are the basis for everything else.</p>
+<ol>
+  <li>Go to <strong>Products</strong> and select <strong>Add product</strong>. If you come from another shop system, you can <a href="https://help.shopify.com/en/manual/products/import-export/using-csv" rel="nofollow">import your products</a> from a file.</li>
+  <li>Add your photos. Start with one that shows the whole product. Product cards show the first three.</li>
+  <li>Fill in <strong>Type</strong>, for example Pendant light, Desk lamp or Lounge chair.</li>
+  <li>Enter the price. For a sale, enter the old price under <strong>Compare-at price</strong>, and the product gets a Sale label.</li>
+  <li>Under <strong>Inventory</strong>, decide whether Shopify counts your stock. The card then says In stock, Made to order, Available or Sold out. <a href="features.html#availability">See how the theme decides</a>.</li>
+</ol>
+<p>Is an important part of a photo cut off? Go to <strong>Content &gt; Files</strong>, select the photo, click the part that must stay visible, and save. Shopify calls this the <a href="https://help.shopify.com/en/manual/online-store/images/theme-images" rel="nofollow">focal point</a>.</p>
+<p class="done"><span><strong>Finished when</strong> every product has photos, a type and a price.</span></p>
+</section>
+
+<section class="step">
+<h2 id="step-4"><span class="number">Step 4</span> Create the product fields</h2>
+<p class="why">Shopify has no ready-made field for the size of a product. You create it once, and then every product has it. No other step makes a bigger difference to your store.</p>
+<ol>
+  <li>Go to <strong>Settings &gt; Metafields and metaobjects</strong> and select <strong>Products</strong>. In some stores the page is called <strong>Custom data</strong>.</li>
+  <li>Select <strong>Add definition</strong>.</li>
+  <li>Fill in three things, as shown here for the width:
+    <div class="form-example"><dl>
+      <div><dt>Name</dt><dd>Width</dd></div>
+      <div><dt>Namespace and key</dt><dd><mark>specifications.</mark>width</dd></div>
+      <div><dt>Type</dt><dd>Dimension, one value</dd></div>
+    </dl></div>
+  </li>
+  <li>Save, then add the next field in the same way.</li>
+</ol>
+<div class="note"><p><strong>Watch the first word.</strong> Shopify suggests <code>custom.width</code>. Change it to <code>specifications.width</code> before you save. It cannot be changed later, and the theme only finds fields that start with <code>specifications.</code></p></div>
+<p>Start with these five fields:</p>
+<div class="table" tabindex="0" role="region" aria-label="The first five product fields"><table>
+  <thead><tr><th scope="col">Name</th><th scope="col">Namespace and key</th><th scope="col">Type</th><th scope="col">Example</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Width</th><td><code>specifications.<wbr>width</code></td><td>Dimension</td><td>680 mm</td></tr>
+    <tr><th scope="row">Depth</th><td><code>specifications.<wbr>depth</code></td><td>Dimension</td><td>760 mm</td></tr>
+    <tr><th scope="row">Height</th><td><code>specifications.<wbr>height</code></td><td>Dimension</td><td>800 mm</td></tr>
+    <tr><th scope="row">Lead time</th><td><code>specifications.<wbr>lead_time</code></td><td>Single line text</td><td>4 to 6 weeks</td></tr>
+    <tr><th scope="row">Drawing</th><td><code>specifications.<wbr>drawing</code></td><td>File, one image</td><td>A picture, see <a href="#step-6">step 6</a></td></tr>
+  </tbody>
+</table></div>
+<p>There are seven more, for example for the material and for downloads. You find them in the <a href="reference.html#fields">list of all product fields</a>. Shopify explains the form on the page <a href="https://help.shopify.com/en/manual/custom-data/metafields/metafield-definitions/creating-custom-metafield-definitions" rel="nofollow">Creating custom metafield definitions</a>.</p>
+<p class="done"><span><strong>Finished when</strong> you open any product and see the five fields under Metafields.</span></p>
+</section>
+
+<section class="step">
+<h2 id="step-5"><span class="number">Step 5</span> Enter sizes and lead times</h2>
+<p class="why">Now the theme can draw your products at their real size.</p>
 <ul>
-  <li><strong>Product cards</strong>: after the photos, next to a person.</li>
-  <li><strong>Collections</strong>: in the <strong>To scale</strong> view, where all products share one scale.</li>
-  <li><strong>Product page</strong>: after the images, and as a size drawing with measured lines.</li>
-  <li><strong>True-scale line-up</strong>: a section that puts several products on one floor line.</li>
-  <li><strong>Product to scale</strong>: a block for <a href="#custom-section">your own sections</a>.</li>
+  <li><strong>For one product:</strong> open it, scroll down to <strong>Metafields</strong> and fill in the fields.</li>
+  <li><strong>For many products:</strong> tick them in the product list and select <strong>Bulk edit</strong>. Under <strong>Columns</strong>, add your new fields. Then fill them in like a spreadsheet.</li>
+  <li><strong>From a file:</strong> good for hundreds of products, or if a field is missing under Columns. When you <a href="https://help.shopify.com/en/manual/products/import-export/using-csv" rel="nofollow">export your products</a>, the file has a column for each of your fields. Fill in the columns and import the file again. Write each size with its unit, for example <code>68cm</code>.</li>
 </ul>
-<h3>Show your real products in the drawings</h3>
-<p>At first, the theme draws a plain outline in the right size. To show the product itself, add a picture to the <strong>Drawing</strong> field: a photo with a transparent background, or a line drawing. Use a front view, cropped close to the product on all sides.</p>
-<p>White paper around a line drawing takes the color of the section. If your drawings have a transparent background, turn off <strong>Blend white drawing backgrounds</strong> in Theme settings &gt; Size and scale, so their colors stay exactly the same.</p>
-<h3>Standing, hanging or on the wall</h3>
-<p>The theme reads this from the product type. Pendants, chandeliers and ceiling lights hang from the ceiling. Sconces and wall lights are fixed to the wall. Desk lamps, table lamps and task lamps stand on a table. Everything else stands on the floor. If the product type does not say it, fill in the <strong>Mounting</strong> field with <code>floor</code>, <code>table</code>, <code>wall</code> or <code>ceiling</code>.</p>
-<h3>Units, person and space check</h3>
-<p>Go to <strong>Theme settings &gt; Size and scale</strong>. Choose millimeters, centimeters or inches; customers can switch between metric units and inches. You can change the height of the person, or hide the person.</p>
-<p>With the <strong>space check</strong>, customers enter the size of their space once. Products then show whether they fit, or by how much they are too large. These numbers stay in the customer's browser and are not sent to you.</p>
+<figure><img src="images/size-drawing.webp" width="1563" height="900" alt="A desk drawn from the front with lines for its width and height. Beside it: width 1400 mm, depth 700 mm, height 750 mm" loading="lazy"><figcaption>Width is from left to right, depth from front to back, height from the floor to the top.</figcaption></figure>
+<p>For a hanging lamp, enter the height of the lamp itself. The theme draws the cable. You can enter sizes in millimeters, centimeters, meters, inches or feet: the theme converts them.</p>
+<p class="done"><span><strong>Finished when</strong> a product page in your store shows the product next to a person after its photos, and further down a drawing with measurements.</span></p>
+</section>
 
-<h2 id="product-page">Product page</h2>
-<p>The product page is made of blocks. Open a product in the editor and select <strong>Product</strong> to add, hide or move them.</p>
-<div class="table"><table>
-  <thead><tr><th>Block</th><th>What it does</th></tr></thead>
-  <tbody>
-    <tr><td>Label</td><td>Shows the product type or the vendor.</td></tr>
-    <tr><td>Title, Price, SKU, Description</td><td>Show the details of the product and the chosen variant.</td></tr>
-    <tr><td>Variant picker</td><td>Shows options as buttons or dropdowns. Options with swatches always show their colors or images.</td></tr>
-    <tr><td>Buy buttons</td><td>Quantity and add to cart. You can also show accelerated checkout buttons, recipient details for gift cards and the room field.</td></tr>
-    <tr><td>Delivery details</td><td>Shows the lead time, a line of your own text, and links to your shipping and refund policies.</td></tr>
-    <tr><td>Pickup availability</td><td>Shows where the product can be picked up. Turn on local pickup in your shipping settings first.</td></tr>
-    <tr><td>Specifications</td><td>Lists the product details described above.</td></tr>
-    <tr><td>Volume pricing</td><td>Shows quantity prices from the customer's catalog.</td></tr>
-    <tr><td>Size drawing</td><td>Draws the product with measured lines and lists its width, depth and height. Customers can switch units and check their space.</td></tr>
-    <tr><td>Downloads</td><td>Lists the files from the Downloads field. The file name becomes the name in the list: <code>size-guide.pdf</code> is shown as Size guide. You can also add one file for all products.</td></tr>
-    <tr><td>Spec sheet button</td><td>Opens a one-page sheet to print or save as a PDF.</td></tr>
-    <tr><td>Text, Image, Collapsible row</td><td>Add your own content, such as delivery and returns.</td></tr>
-    <tr><td>Complementary products</td><td>Shows products chosen in the free Shopify Search &amp; Discovery app.</td></tr>
-    <tr><td>Share</td><td>Opens the share menu on phones, or copies the link.</td></tr>
-    <tr><td>Custom Liquid</td><td>For code from an app or a developer.</td></tr>
-  </tbody>
-</table></div>
-<p>If your product descriptions are long, move the <strong>Description</strong> block below the buy buttons. Images, videos and tables in the description look as they do in Shopify's text editor, and wide tables can be scrolled on phones.</p>
-<p>Blocks from your apps can be added here too. Specifications, Size drawing, Downloads and some other blocks can be placed next to the images or below them.</p>
-<p>In the settings of the <strong>Product</strong> section you choose how the images are arranged on large screens, and whether to show the path to the page, the product to scale after its images, and a bar with the add to cart button while customers scroll.</p>
-<h3>Swatches</h3>
-<p>Swatches come from Shopify's product categories. Open a product, choose its category, connect the option to a category field such as <strong>Color</strong>, then give each value a color or an image.</p>
-
-<h2 id="spec-sheet">Spec sheet</h2>
-<p>Each product has a sheet with its image, chosen options, specifications and drawing. Add the <strong>Spec sheet button</strong> block to the product page to link to it. In the editor, open the <code>spec-sheet</code> product template to choose whether to show the description, dimension drawing and price, and to add footer text such as your phone number.</p>
-
-<h2 id="rooms">Room schedule and cart</h2>
-<p>Customers can say which room each product is for. In the cart they can switch from the list to the <strong>Room schedule</strong>, which groups products by room, and then print it or download it as a .csv file.</p>
+<section class="step">
+<h2 id="step-6"><span class="number">Step 6</span> Add a drawing of each product</h2>
+<p class="why">Without a drawing, Talima shows a plain box in the right size. With one, customers see your real product.</p>
+<div class="pair">
+  <figure><img src="images/drawing-outline.webp" width="586" height="732" alt="A person next to a plain box with a cross" loading="lazy"><figcaption>Only the size</figcaption></figure>
+  <figure><img src="images/drawing-photo.webp" width="586" height="732" alt="A person next to a yellow lounge chair at the same size" loading="lazy"><figcaption>Size and drawing</figcaption></figure>
+</div>
+<p>A drawing is a picture of the product without its background. You can make one from your own photo, for free, in your Shopify admin:</p>
 <ol>
-  <li>On the product page, select <strong>Buy buttons</strong> and turn on <strong>Show room field</strong>.</li>
-  <li>On the cart page, select <strong>Cart</strong> and turn on <strong>Show schedule view</strong>. Use <strong>Show prices in the schedule</strong> to choose whether prices are included.</li>
+  <li>Choose a photo that shows the whole product straight from the front.</li>
+  <li>Go to <strong>Content &gt; Files</strong> and open the photo. Click it to open the <a href="https://help.shopify.com/en/manual/shopify-admin/productivity-tools/media-editor" rel="nofollow">media editor</a>.</li>
+  <li>Select <a href="https://help.shopify.com/en/manual/ai-powered-tools/shopify-magic/media-generation" rel="nofollow">Color background</a> and choose transparent. If a part of the product is missing, correct the selection.</li>
+  <li>Crop the picture close to the product on all four sides.</li>
+  <li>Select <strong>Save as new</strong>, not Save. This makes a new .png file, and your original photo stays as it is. A .jpg file cannot be transparent.</li>
+  <li>Open the product. Under <strong>Metafields</strong>, choose the new picture for <strong>Drawing</strong>.</li>
 </ol>
-<p>The room is saved with each item in the order. Customers can also add or change a room in the cart.</p>
-<h3>Other cart settings</h3>
+<p>Line drawings from a manufacturer work as well. White paper around them takes the color of the page.</p>
+<div class="note"><p>Are all your drawings transparent? Then turn off <strong>Blend white drawing backgrounds</strong> under <strong>Theme settings &gt; Size and scale</strong>. Their colors stay exactly the same.</p></div>
+<p class="done"><span><strong>Finished when</strong> the last picture on a product card shows your product instead of a box.</span></p>
+</section>
+
+<section class="step">
+<h2 id="step-7"><span class="number">Step 7</span> Check the product page</h2>
+<p class="why">On this page your customers decide. It is made of blocks that you can move, change or hide.</p>
+<p>In the theme editor, open the menu at the top and choose <strong>Products &gt; Default product</strong>. Then select <strong>Product</strong> in the list on the left.</p>
+<div class="marked is-wide">
+  <div>
+    <img src="images/product.webp" width="1625" height="1378" alt="A product page with a photo of a round table on the left. On the right are the name, the price, two sizes, the room field, the add to cart button, the lead time and the button for the spec sheet" loading="lazy">
+    <span class="mark" style="left: 7.5%; top: 11%" aria-hidden="true">1</span>
+    <span class="mark" style="left: 70%; top: 18.6%" aria-hidden="true">2</span>
+    <span class="mark" style="left: 77.5%; top: 39.7%" aria-hidden="true">3</span>
+    <span class="mark" style="left: 77%; top: 46.4%" aria-hidden="true">4</span>
+    <span class="mark" style="left: 69%; top: 55.4%" aria-hidden="true">5</span>
+    <span class="mark" style="left: 81.5%; top: 72.4%" aria-hidden="true">6</span>
+    <span class="mark" style="left: 80.5%; top: 83.8%" aria-hidden="true">7</span>
+    <span class="mark" style="left: 77%; top: 91.1%" aria-hidden="true">8</span>
+    <span class="mark" style="left: 7.5%; top: 74.5%" aria-hidden="true">9</span>
+  </div>
+  <ol class="legend">
+    <li><span><strong>Photos, videos and 3D models.</strong> Customers click a photo to enlarge it.</span></li>
+    <li><span><strong>Type, name, price and description</strong> come from the product.</span></li>
+    <li><span><strong>Options</strong> such as size or color. Colors can be shown as <a href="features.html#swatches">swatches</a>.</span></li>
+    <li><span><strong>Room.</strong> Customers say where the product goes. The cart uses it for the <a href="features.html#rooms">room schedule</a>.</span></li>
+    <li><span><strong>Quantity and cart.</strong> The second button leads straight to the checkout.</span></li>
+    <li><span><strong>Lead time and delivery.</strong> The links appear when you have <a href="#step-11">written your policies</a>.</span></li>
+    <li><span><strong>Spec sheet.</strong> One page to <a href="features.html#spec-sheet">print or save</a>.</span></li>
+    <li><span><strong>Your own text</strong> that opens when it is selected, for example about returns.</span></li>
+    <li><span><strong>The product at its real size</strong>, next to a person.</span></li>
+  </ol>
+</div>
+<p>Further down follow the size drawing, the specifications, the downloads and other products that match.</p>
 <ul>
-  <li><strong>Show project reference field</strong> lets customers add a name or number for their project. It is saved with the order.</li>
-  <li><strong>Show order note</strong> adds a field for a message.</li>
-  <li>In <strong>Theme settings &gt; Cart</strong>, choose whether adding a product opens the cart drawer or the cart page.</li>
+  <li>Drag a block to move it. Select the eye icon to hide it.</li>
+  <li>Are your descriptions long? Move the <strong>Description</strong> block below the buy buttons.</li>
+  <li>Change the text of the <strong>Collapsible row</strong> to your own words.</li>
 </ul>
+<p class="done"><span><strong>Finished when</strong> the page answers these questions: What is it? How large is it? What does it cost? When does it arrive?</span></p>
+</section>
 
-<h2 id="finishes">Finish library</h2>
-<p>The finish library shows your colors and materials with names and codes. Create a page with the <code>finishes</code> template, or add the <strong>Finish library</strong> section to another page.</p>
-<p>Add one <strong>Finish</strong> block for each finish, with an image or a color. Finishes with the same <strong>Group</strong>, such as Metal or Timber, can be filtered together. Use exactly the same spelling for each group. A section can hold up to 50 blocks, so use a second section for a larger range.</p>
-
-<h2 id="projects">Project pages</h2>
-<p>Show finished projects with a large photo, the most important facts and the products you supplied.</p>
+<section class="step">
+<h2 id="step-8"><span class="number">Step 8</span> Group your products and build the menu</h2>
+<p class="why">Collections and the menu are the road signs of your store.</p>
 <ol>
-  <li>Go to <strong>Online Store &gt; Pages</strong> and add a page. The title is the name of the project, and the content is the text about it.</li>
-  <li>Under <strong>Template</strong>, choose <code>project</code>, then save.</li>
-  <li>Open the page in the editor. Choose the photo and the products, and fill in the facts.</li>
-  <li>Link to the page from the <strong>Project stories</strong> section on your home page.</li>
+  <li>Go to <strong>Products &gt; Collections</strong> and create one collection for each kind of product, such as Lighting, Seating and Tables. Add a picture and one sentence to each.</li>
+  <li>Go to <strong>Content &gt; Menus</strong> and open your main menu. Add the collections. To make a submenu, drag them to the right, below an item such as Shop. Shopify calls this a <a href="https://help.shopify.com/en/manual/online-store/menus-and-links/drop-down-menus" rel="nofollow">drop-down menu</a>.</li>
+  <li>Back in the theme editor, select <strong>Header</strong> and check that your menu is chosen.</li>
+  <li>If you like, add a picture to the submenu. Add the block <strong>Main menu image</strong> to the header and enter the name of the menu item exactly as it is in your menu.</li>
 </ol>
-<div class="note"><p><strong>Each project needs its own template.</strong> Pages with the same template share its photo, facts and products. For the next project, open the page menu at the top of the editor, select <strong>Pages &gt; Create template</strong>, and base it on <code>project</code>.</p></div>
+<figure><img src="images/menu.webp" width="1500" height="485" alt="An open menu with the links Lighting, Seating and Workplace, and a photo of a light bulb beside them" loading="lazy"><figcaption>A submenu with three collections and a picture</figcaption></figure>
+<p class="done"><span><strong>Finished when</strong> every product can be reached from the menu.</span></p>
+</section>
 
-<h2 id="quick-order">Quick order</h2>
-<p>The quick order page lets customers add many products at once. Create a page with the <code>quick-order</code> template, open it in the editor, and choose a <strong>Collection</strong>. Quantity rules set for company customers are checked before products are added.</p>
-
-<h2 id="trade">Trade customers</h2>
-<p>Talima supports Shopify's business-to-business features, where your Shopify plan includes them. Prices, volume pricing and quantity rules come from the catalog of the customer's company. Turn on <strong>Theme settings &gt; Trade customers &gt; Show company name in the header</strong> so that customers can see which account they are using.</p>
-<p>The <strong>Trade accounts</strong> section on the home page is a place to link to your quick order and contact pages.</p>
-
-<h2 id="header">Header, menu and footer</h2>
-<h3>Menu</h3>
-<p>Go to <strong>Content &gt; Menus</strong>. Drag one menu item under another to create a submenu. Menus can have up to three levels.</p>
-<h3>Add an image to a submenu</h3>
-<p>Select the <strong>Header</strong> and add a <strong>Main menu image</strong> block. In <strong>Main menu item</strong>, enter the name of a menu item that has a submenu, spelled exactly as in the menu.</p>
-<p>The account icon opens a window where customers sign in and find their orders and profile. Shopify provides this window, and it uses the fonts and colors of your theme. In the settings of the <strong>Header</strong> you can choose another <strong>Customer account menu</strong> for it. To hide the icon, turn off sign-in links in your store under <strong>Settings &gt; Customer accounts</strong>.</p>
-<h3>Search</h3>
-<p>Under <strong>Collections</strong>, choose up to four collections to show before a customer starts typing. The first collections of your store are used when this is empty. The empty cart, the search page and the page for wrong addresses work the same way.</p>
-<h3>Footer</h3>
-<p>Add <strong>Footer menu</strong> and <strong>Text</strong> blocks for the columns, for example with your address and opening hours. You can also show the email signup, social media icons, payment icons, the Follow on Shop button and your store name in large letters. The Follow on Shop button requires Shop Pay. Country and language selectors appear when your store sells to several countries or in several languages.</p>
-<p>The bottom bar links to your policies. Write them under <strong>Settings &gt; Policies</strong>, and the links appear by themselves. A policy that is already in a footer menu above is not shown again. The policy links and the Powered by Shopify link can be turned off there.</p>
-
-<h2 id="collections">Collections and search</h2>
-<p>Above its heading, a collection page links to the collections next to it in your main menu. When Lighting, Seating and Tables are below Shop in the menu, for example, customers go from one to the next without opening the menu. A collection with its own submenu shows the links of that submenu. In the Collection section you can choose another menu under <strong>Links to other collections</strong>, or clear it to hide the links.</p>
-<p>Choose which filters to show in the free Shopify Search &amp; Discovery app. Product metafields such as Material and Finish can be used as filters. In the editor, choose whether filters are <strong>Next to the products</strong> or <strong>In a drawer</strong> on large screens, and whether customers can switch between <strong>Grid</strong>, <strong>List</strong> and <strong>To scale</strong>. To scale and the space check appear when at least one product on the page has a width and a height.</p>
-<p>A product card shows up to three photos. Customers swipe through them, or move the pointer across the card.</p>
-<p>Products show one label at a time: Sold out, Sale, or New. To show New, add the tag <code>new</code> to the product. Products with several prices show the lowest and highest price.</p>
-<p>The bottom of each card says whether the product can be ordered. The theme takes this from the inventory of the product:</p>
-<ul>
-  <li><strong>In stock</strong>: Shopify tracks the quantity, and there is at least one left.</li>
-  <li><strong>Made to order</strong>: the quantity is 0, but <strong>Sell when out of stock</strong> (or <strong>Continue selling when out of stock</strong>) is on.</li>
-  <li><strong>Available</strong>: the quantity is not tracked, so the store does not claim that the product is in stock.</li>
-  <li><strong>Sold out</strong>: the product can't be ordered at the moment.</li>
-</ul>
-
-<h2 id="sections">Sections</h2>
-<p>Select <strong>Add section</strong> in the editor to use any of these on your home page, and on most other pages.</p>
-<div class="table"><table>
-  <thead><tr><th>Section</th><th>Use it for</th></tr></thead>
+<section class="step">
+<h2 id="step-9"><span class="number">Step 9</span> Arrange the home page</h2>
+<p class="why">The home page says what you sell and leads to the right product. Each section has one job.</p>
+<div class="table" tabindex="0" role="region" aria-label="The sections of the home page"><table>
+  <thead><tr><th scope="col">Section</th><th scope="col">Its job</th></tr></thead>
   <tbody>
-    <tr><td>Image with title block</td><td>A large opening image with a heading, buttons, two short notes and <a href="#measured-lines">measured lines</a>.</td></tr>
-    <tr><td>Slideshow</td><td>Several images with text. Automatic slides are off at first, and customers can pause them.</td></tr>
-    <tr><td>Featured collection</td><td>Products from one collection, as a grid or a carousel.</td></tr>
-    <tr><td>Featured product</td><td>One product with images, options and an add to cart button. Built from blocks, including app blocks.</td></tr>
-    <tr><td>Collection list</td><td>Links to your collections.</td></tr>
-    <tr><td>True-scale line-up</td><td>Several products on one floor line, all at the same scale and next to a person.</td></tr>
-    <tr><td>Project stories</td><td>Finished projects, with an image and a link for each.</td></tr>
-    <tr><td>Shop the room</td><td>One image with numbered markers, and a list that opens each product. A marker can also open a collection or a page. Set the position of each marker with Horizontal position and Vertical position.</td></tr>
-    <tr><td>Materials</td><td>Close-up images of a few materials.</td></tr>
-    <tr><td>Finish library</td><td>All finishes, with filters.</td></tr>
-    <tr><td>Trade accounts</td><td>Links for business customers.</td></tr>
-    <tr><td>Quick order</td><td>A table for adding many products.</td></tr>
-    <tr><td>Image with text, Rich text, Text columns</td><td>Your story, services or delivery information.</td></tr>
-    <tr><td>Video</td><td>A video from Shopify, YouTube or Vimeo. It loads only when it is played.</td></tr>
-    <tr><td>Questions and answers</td><td>Answers that open when selected.</td></tr>
-    <tr><td>Testimonials, Logo list</td><td>What customers say, and brands you work with. Use only real quotes and logos you may show.</td></tr>
-    <tr><td>Blog posts</td><td>Recent articles from one blog. The author and the number of comments can be shown, too.</td></tr>
-    <tr><td>Email signup</td><td>Adds customers to your email marketing list.</td></tr>
-    <tr><td>Contact form</td><td>Sends a message to your store's email address.</td></tr>
-    <tr><td>Custom section</td><td>Your own layout, <a href="#custom-section">built from blocks</a>.</td></tr>
-    <tr><td>Custom Liquid</td><td>Code from an app or a developer.</td></tr>
+    <tr><th scope="row">Image with title block</th><td>Shows at a glance what you sell: one large photo, one heading, one button.</td></tr>
+    <tr><th scope="row">Collection list</th><td>Leads to the right kind of product.</td></tr>
+    <tr><th scope="row">True-scale line-up</th><td>Puts your products side by side at their real size.</td></tr>
+    <tr><th scope="row">Featured collection</th><td>Presents your best or newest products.</td></tr>
+    <tr><th scope="row">Project stories</th><td>Shows finished rooms and builds trust.</td></tr>
+    <tr><th scope="row">Shop the room</th><td>Sells several products with one photo.</td></tr>
+    <tr><th scope="row">Materials</th><td>Shows quality from close up.</td></tr>
+    <tr><th scope="row">Trade accounts</th><td>Tells companies how to order from you.</td></tr>
   </tbody>
 </table></div>
-<p>Sections fill themselves with products and collections from your store until you choose others. Drawings take the place of photos until you add them.</p>
-<h3 id="measured-lines">Measured lines on a photo</h3>
-<p>In <strong>Image with title block</strong>, add a <strong>Measured line</strong> block for each size you want to show. Choose a product to show its width or height with a link to it, or enter a text such as <code>2400 mm</code>. Then set where the line starts and how long it is. The line stays in the right place when the photo is cropped on other screens. Use real sizes of things in the photo.</p>
+<ol>
+  <li>Select a section and replace its texts and pictures with your own.</li>
+  <li>Drag a section to move it. Select the eye icon to hide it.</li>
+  <li>Select <strong>Add section</strong> for more, such as a slideshow, a video or questions and answers. Here is the <a href="reference.html#sections">list of all sections</a>.</li>
+</ol>
+<div class="note"><p>Hide sections that you cannot fill with good content yet. A short page looks better than one with gaps.</p></div>
+<p class="done"><span><strong>Finished when</strong> a stranger understands what you sell without scrolling.</span></p>
+</section>
 
-<h2 id="custom-section">Build your own section</h2>
-<p>Add the <strong>Custom section</strong> and start from one of its four layouts: Custom section, Framed columns, Product to scale or Project facts. Then add, move or remove blocks. Blocks from your apps can be used too.</p>
-<div class="table"><table>
-  <thead><tr><th>Block</th><th>What it does</th></tr></thead>
+<section class="step">
+<h2 id="step-10"><span class="number">Step 10</span> Add the special pages</h2>
+<p class="why">Talima has ready-made layouts for four kinds of pages. Shopify calls them templates.</p>
+<div class="table" tabindex="0" role="region" aria-label="Pages with their own template"><table>
+  <thead><tr><th scope="col">Page</th><th scope="col">Template</th><th scope="col">Its job</th></tr></thead>
   <tbody>
-    <tr><td>Heading, Text, Button, Image</td><td>The basics. Headings and texts come in different sizes, and images in different shapes. Use a small heading only below a larger one: screen readers treat it as a subheading.</td></tr>
-    <tr><td>Group</td><td>Holds other blocks, side by side or below each other, with or without a frame. Groups can be placed inside groups. <strong>Columns</strong> is a group with two columns.</td></tr>
-    <tr><td>Facts</td><td>A list with a label and a text in each row, such as Location and Completed.</td></tr>
-    <tr><td>Dimension line</td><td>A line with a short label, as on a working drawing.</td></tr>
-    <tr><td>Product to scale</td><td>One product next to a person.</td></tr>
+    <tr><th scope="row">Contact</th><td><code>contact</code></td><td>A form that sends messages to your email address.</td></tr>
+    <tr><th scope="row">Finishes</th><td><code>finishes</code></td><td>All your colors and materials, with names and codes. <a href="features.html#finish-library">More</a></td></tr>
+    <tr><th scope="row">One page for each project</th><td><code>project</code></td><td>A finished room with its photo, facts and products. <a href="features.html#projects">More</a></td></tr>
+    <tr><th scope="row">Quick order</th><td><code>quick-order</code></td><td>A table for ordering many products at once. <a href="features.html#quick-order">More</a></td></tr>
   </tbody>
 </table></div>
-<p>To use the section as a banner, choose an image under <strong>Background</strong>. <strong>Color over the image</strong> keeps the text easy to read.</p>
+<ol>
+  <li>Go to <strong>Online Store &gt; Pages</strong> and select <strong>Add page</strong>. Enter a title.</li>
+  <li>Under <strong>Theme template</strong>, choose the template from the table, then save.</li>
+  <li>Open the page in the theme editor: use the menu at the top, then <strong>Pages</strong>. Fill in its texts and pictures.</li>
+  <li>Add the page to your menu.</li>
+</ol>
+<div class="note"><p><strong>Is a template missing from the list?</strong> The list belongs to your published theme. If Talima is not published yet, create the page now and choose its template after you publish.</p></div>
+<p class="done"><span><strong>Finished when</strong> customers can reach your contact page from every page.</span></p>
+</section>
 
-<h2 id="settings">Theme settings</h2>
-<div class="table"><table>
-  <thead><tr><th>Group</th><th>What you can change</th></tr></thead>
+<section class="step">
+<h2 id="step-11"><span class="number">Step 11</span> Complete your store settings</h2>
+<p class="why">Some things that customers look for come from Shopify itself. Talima shows them as soon as you fill them in.</p>
+<div class="table" tabindex="0" role="region" aria-label="Store settings that the theme uses"><table>
+  <thead><tr><th scope="col">In your Shopify admin</th><th scope="col">What appears in your store</th></tr></thead>
   <tbody>
-    <tr><td>Logo and favicon</td><td>Logo, a logo for dark backgrounds, logo width and favicon.</td></tr>
-    <tr><td>Colors</td><td>A palette of ten colors and six color schemes made from it. Change a color in the palette, and every scheme that uses it changes too. Each section can use a different scheme. Page color scheme is used on product, collection, cart and content pages.</td></tr>
-    <tr><td>Typography</td><td>Fonts and sizes for headings and body text.</td></tr>
-    <tr><td>Layout</td><td>Page width, side margin, and space above and below sections.</td></tr>
-    <tr><td>Corners</td><td>How round buttons, fields, images and cards are.</td></tr>
-    <tr><td>Product cards</td><td>Cards joined by thin lines or with space between them, image shape and fit, more photos, and which details and buttons are shown.</td></tr>
-    <tr><td>Size and scale</td><td>Units, the person used for comparison, white backgrounds of drawings and the space check.</td></tr>
-    <tr><td>Cart</td><td>What happens after adding a product.</td></tr>
-    <tr><td>Social media</td><td>Links to your profiles. Only the ones you fill in are shown.</td></tr>
-    <tr><td>Animations</td><td>Turn all movement on or off, including the product photo that grows from its card into the product page in browsers that support it. Animations are always off for customers who prefer reduced motion.</td></tr>
-    <tr><td>Trade customers</td><td>Show the company name in the header.</td></tr>
+    <tr><th scope="row"><a href="https://help.shopify.com/en/manual/checkout-settings/refund-privacy-tos" rel="nofollow">Settings &gt; Policies</a></th><td>Links to your policies at the bottom of every page. Shipping and returns also appear next to the lead time.</td></tr>
+    <tr><th scope="row">Settings &gt; Payments</th><td>Payment icons at the bottom, and buttons for fast checkout on the product page.</td></tr>
+    <tr><th scope="row">Settings &gt; Customer accounts</th><td>The account icon at the top. Customers sign in there and see their orders.</td></tr>
+    <tr><th scope="row">Markets, and Settings &gt; Languages</th><td>A choice of country and language at the bottom of the page, as soon as you have more than one.</td></tr>
+    <tr><th scope="row">Settings &gt; Shipping and delivery</th><td>Where a product can be picked up, if you offer local pickup.</td></tr>
   </tbody>
 </table></div>
-<div class="note"><p>If you change colors, keep a strong contrast between text and background so that everyone can read your store.</p></div>
+</section>
 
-<h2 id="languages">Languages and wording</h2>
-<p>To change words such as "Add to cart", go to <strong>Online Store &gt; Themes</strong>, open the menu next to Talima and select <strong>Edit default theme content</strong>. The theme is supplied in English. To translate your store, use Shopify's free Translate &amp; Adapt app.</p>
+<section class="step">
+<h2 id="step-12"><span class="number">Step 12</span> Test and publish</h2>
+<p class="why">Look at your store with the eyes of a customer before the first one arrives.</p>
+<ol>
+  <li>Open the home page, a collection, a product and the cart. Check them on a computer and on a real phone.</li>
+  <li>Place a <a href="https://help.shopify.com/en/manual/checkout-settings/test-orders" rel="nofollow">test order</a>.</li>
+  <li>Go to <strong>Online Store &gt; Themes</strong>, find Talima and select <strong>Publish</strong>.</li>
+  <li>Does your store still ask visitors for a password? Turn this off under <a href="https://help.shopify.com/en/manual/online-store/themes/password-page" rel="nofollow">Online Store &gt; Preferences</a>. Until then, visitors see your password page. You can give it a picture and an email signup: in the theme editor, choose <strong>Password</strong> in the menu at the top.</li>
+</ol>
+<p class="done"><span><strong>Finished when</strong> a friend can open your store and order something.</span></p>
+</section>
 
-<h2 id="updates">Updates and code changes</h2>
-<p>When a new version is available, Shopify shows a notice in your theme library. The new version is added as a separate, unpublished copy, so you can check it before you publish it.</p>
-<div class="note"><p><strong>Before you edit code, duplicate your theme.</strong> Go to Online Store &gt; Themes, open the menu next to Talima and select Duplicate. Changes to the code are not covered by our support and can make updates harder. For custom work, we suggest hiring a <a href="https://www.shopify.com/partners/directory" rel="nofollow">Shopify Partner</a>.</p></div>
-
-<h2 id="faq">Frequently asked questions</h2>
-<details><summary>Why is a product detail not showing?</summary><p>Check that the namespace and key are exactly <code>specifications.</code> followed by the key in the <a href="#product-details">table</a>. A field called <code>custom.width</code> is not used by the theme. Also check that the block is not hidden in the editor.</p></details>
-<details><summary>Why is a product not shown to scale?</summary><p>The drawing needs both a width and a height. Depth is optional. For product cards, also turn on Show the product to scale after its photos in Theme settings &gt; Product cards. On a collection page where no product has a size, To scale and Check your space stay hidden.</p></details>
-<details><summary>Why does a lamp stand on the floor in the drawing?</summary><p>Its product type does not say where it belongs. Fill in the <a href="#true-scale">Mounting field</a>.</p></details>
-<details><summary>Why does a drawing look stretched or too small?</summary><p>The picture has empty space around the product, or its shape does not match the width and height you entered. Crop the picture close to the product and check both numbers.</p></details>
-<details><summary>Why do all my project pages show the same photo?</summary><p>They share one template. <a href="#projects">Create a template for each project.</a></p></details>
-<details><summary>Why do I not see the room schedule?</summary><p>Turn on Show schedule view in the Cart section, and add at least one product to the cart.</p></details>
-<details><summary>Why is my menu image not showing?</summary><p>The Main menu item field must match the name in your menu exactly, and that menu item needs a submenu.</p></details>
-<details><summary>Why are there no filters?</summary><p>Turn on filters in the Search &amp; Discovery app, and turn on Show filters in the Collection section.</p></details>
-<details><summary>Why are accelerated checkout buttons not showing?</summary><p>They appear only for payment methods that are active in your store and supported by the customer's browser.</p></details>
-<details><summary>Can I use the theme without rooms or trade features?</summary><p>Yes. Turn off Show room field, Show schedule view and Show project reference field, and remove the Trade accounts section.</p></details>
-<details><summary>Do the images in the demo store come with the theme?</summary><p>No. Add your own images. Shopify's <a href="https://www.shopify.com/stock-photos" rel="nofollow">free image library</a> is a good place to start.</p></details>
-<details><summary>Can customers save products to a list or compare them?</summary><p>These features are not part of the theme. You can add them with an app from the Shopify App Store.</p></details>
-<details><summary>Can I use Talima on more than one store?</summary><p>Each store needs its own license from the Shopify Theme Store.</p></details>
-
-<h2 id="support">Support policy</h2>
-<p>We reply within two business days.</p>
-<h3>Included</h3>
-<ul><li>Questions about setting up and using the theme</li><li>Fixing faults in the original theme</li></ul>
-<h3>Not included</h3>
-<ul><li>Custom design or code</li><li>Setting up or fixing apps</li><li>Themes with edited code, when the edit causes the problem</li><li>Questions about your Shopify account, payments or billing, which <a href="https://help.shopify.com" rel="nofollow">Shopify Support</a> can answer</li></ul>
-<p><a href="support.html">Contact support</a></p>
+<h2 id="checklist">Your checklist</h2>
+<p>Tick what is finished. Your browser remembers it, and nothing is sent to us.</p>
+<p class="progress" role="status" data-progress></p>
+<fieldset class="checklist">
+  <legend hidden>Checklist</legend>
+  <label><input type="checkbox" id="check-logo"><span>Logo, favicon, colors and fonts are chosen</span></label>
+  <label><input type="checkbox" id="check-photos"><span>Every product has photos, a type and a price</span></label>
+  <label><input type="checkbox" id="check-fields"><span>The product fields exist, and all start with <code>specifications.</code></span></label>
+  <label><input type="checkbox" id="check-sizes"><span>Every product has a width, a height and a lead time</span></label>
+  <label><input type="checkbox" id="check-drawings"><span>The most important products have a drawing</span></label>
+  <label><input type="checkbox" id="check-product"><span>The product page has no example texts left</span></label>
+  <label><input type="checkbox" id="check-menu"><span>Every product can be reached from the menu</span></label>
+  <label><input type="checkbox" id="check-home"><span>The home page shows your own photos and texts</span></label>
+  <label><input type="checkbox" id="check-contact"><span>There is a contact page, and a message from it reached you</span></label>
+  <label><input type="checkbox" id="check-pages"><span>Finishes, projects and quick order are set up, or left out on purpose</span></label>
+  <label><input type="checkbox" id="check-policies"><span>All policies are written</span></label>
+  <label><input type="checkbox" id="check-phone"><span>The store was checked on a real phone</span></label>
+  <label><input type="checkbox" id="check-order"><span>A test order worked</span></label>
+</fieldset>
+<p>Next: <a href="features.html">find out what every feature does</a>, or <a href="support.html">ask us a question</a>.</p>
+<script>
+  const boxes = [...document.querySelectorAll('.checklist input')];
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem('talima-checklist')) || {}; } catch {}
+  const count = () => { document.querySelector('[data-progress]').textContent = `${boxes.filter((box) => box.checked).length} of ${boxes.length} finished`; };
+  boxes.forEach((box) => {
+    box.checked = Boolean(done[box.id]);
+    box.addEventListener('change', () => {
+      done[box.id] = box.checked;
+      try { localStorage.setItem('talima-checklist', JSON.stringify(done)); } catch {}
+      count();
+    });
+  });
+  count();
+</script>
 </main>
 </div>
+<footer class="site-footer"><p>Help pages for Talima, a theme for Shopify stores that sell furniture, lighting and materials. <a href="support.html">Contact support</a></p></footer>
 </body>
 </html>

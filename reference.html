@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talima reference</title>
+  <meta name="description" content="All product fields, templates, sections, blocks and settings of the Shopify theme Talima.">
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div><a class="brand" href="index.html">Talima</a><nav aria-label="Help pages"><a href="index.html">Setup guide</a><a href="features.html">Features</a><a href="reference.html" aria-current="page">Reference</a><a href="questions.html">Questions</a><a href="support.html">Support</a></nav></div></header>
+<div class="layout">
+<nav aria-label="On this page">
+<details class="contents" open>
+  <summary>On this page</summary>
+  <ol>
+    <li><a href="#fields">Product fields</a></li>
+    <li><a href="#templates">Page templates</a></li>
+    <li><a href="#pictures">Picture sizes</a></li>
+    <li><a href="#product-blocks">Blocks of the product page</a></li>
+    <li><a href="#sections">All sections</a></li>
+    <li><a href="#custom-section">Blocks of the custom section</a></li>
+    <li><a href="#settings">Theme settings</a></li>
+    <li><a href="#header">Header and footer</a></li>
+    <li><a href="#collection-cart">Collection and cart</a></li>
+    <li><a href="#other-pages">Other pages</a></li>
+    <li><a href="#languages">Languages and wording</a></li>
+    <li><a href="#updates">Updates and code</a></li>
+  </ol>
+</details>
+</nav>
+<script>if (matchMedia("(max-width: 56rem)").matches) document.querySelector(".contents").open = false;</script>
+<main id="main">
+<h1>Reference</h1>
+<p class="lead">Every product field, section, block and setting of Talima, for looking things up.</p>
+<p>Is this your first visit? Start with the <a href="index.html">setup guide</a>.</p>
+
+<h2 id="fields">Product fields</h2>
+<p>You create these fields once under <strong>Settings &gt; Metafields and metaobjects &gt; Products</strong>. <a href="index.html#step-4">Step 4 of the setup guide</a> shows how. All of them are optional, and an empty field is not shown.</p>
+<div class="table" tabindex="0" role="region" aria-label="All product fields"><table class="fields">
+  <thead><tr><th scope="col">Name</th><th scope="col">Namespace and key</th><th scope="col">Type</th><th scope="col">Where customers see it</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Width</th><td><code>specifications.<wbr>width</code></td><td>Dimension</td><td>Product card, product page, spec sheet, all drawings</td></tr>
+    <tr><th scope="row">Depth</th><td><code>specifications.<wbr>depth</code></td><td>Dimension</td><td>Product card, product page, spec sheet</td></tr>
+    <tr><th scope="row">Height</th><td><code>specifications.<wbr>height</code></td><td>Dimension</td><td>Product card, product page, spec sheet, all drawings</td></tr>
+    <tr><th scope="row">Lead time</th><td><code>specifications.<wbr>lead_time</code></td><td>Single line text</td><td>Product card, product page, spec sheet, room schedule</td></tr>
+    <tr><th scope="row">Drawing</th><td><code>specifications.<wbr>drawing</code></td><td>File, one image</td><td>All drawings, instead of a plain box</td></tr>
+    <tr><th scope="row">Material</th><td><code>specifications.<wbr>material</code></td><td>Single line text</td><td>Product page, spec sheet, Shop the room</td></tr>
+    <tr><th scope="row">Finish</th><td><code>specifications.<wbr>finish</code></td><td>Single line text</td><td>Product page, spec sheet</td></tr>
+    <tr><th scope="row">Lumens</th><td><code>specifications.<wbr>lumens</code></td><td>Single line text</td><td>Product page, spec sheet</td></tr>
+    <tr><th scope="row">Color temperature</th><td><code>specifications.<wbr>color_temperature</code></td><td>Single line text</td><td>Product page, spec sheet</td></tr>
+    <tr><th scope="row">Certification</th><td><code>specifications.<wbr>certification</code></td><td>Single line text</td><td>Product page, spec sheet</td></tr>
+    <tr><th scope="row">Downloads</th><td><code>specifications.<wbr>downloads</code></td><td>File, list of files</td><td>Product page</td></tr>
+    <tr><th scope="row">Mounting</th><td><code>specifications.<wbr>mounting</code></td><td>Single line text</td><td>Not as text. It says where the product is drawn: <code>floor</code>, <code>table</code>, <code>wall</code> or <code>ceiling</code></td></tr>
+  </tbody>
+</table></div>
+<p>You do not know the separate measurements? Add a single line text field with the key <code>specifications.dimensions</code>, for example <code>90 x 60 x 75 cm</code>. It is shown when width and height are empty. Drawings are not possible with it.</p>
+<h3 id="mounting">Where a product is drawn</h3>
+<p>The theme reads this from the product type. Pendants, chandeliers and ceiling lights hang from the ceiling. Sconces and wall lights are on the wall. Desk lamps, table lamps and task lamps stand on a table. Everything else stands on the floor. If the type does not say it, fill in <strong>Mounting</strong>.</p>
+
+<h2 id="templates">Page templates</h2>
+<div class="table" tabindex="0" role="region" aria-label="Page templates"><table>
+  <thead><tr><th scope="col">Template</th><th scope="col">For</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><code>contact</code></th><td>A page with a contact form</td></tr>
+    <tr><th scope="row"><code>finishes</code></th><td>The <a href="features.html#finish-library">finish library</a></td></tr>
+    <tr><th scope="row"><code>project</code></th><td>A <a href="features.html#projects">finished project</a>. Each project needs its own copy of this template.</td></tr>
+    <tr><th scope="row"><code>quick-order</code></th><td>The <a href="features.html#quick-order">quick order</a> page</td></tr>
+    <tr><th scope="row"><code>spec-sheet</code></th><td>The <a href="features.html#spec-sheet">spec sheet</a>. It is a product template. Do not assign it to a product: the button on the product page opens it.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="pictures">Picture sizes</h2>
+<div class="table" tabindex="0" role="region" aria-label="Recommended picture sizes"><table>
+  <thead><tr><th scope="col">Picture</th><th scope="col">Recommended size</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Image with title block, Slideshow, Shop the room</th><td>2400 x 1600 pixels</td></tr>
+    <tr><th scope="row">Products</th><td>2000 pixels wide, all with the same shape</td></tr>
+    <tr><th scope="row">Drawings of products</th><td>1000 pixels wide, with a transparent or white background, cropped close to the product</td></tr>
+    <tr><th scope="row">Collections</th><td>1600 pixels wide</td></tr>
+    <tr><th scope="row">Materials and finishes</th><td>1200 pixels wide, square</td></tr>
+    <tr><th scope="row">Favicon</th><td>32 x 32 pixels, .png</td></tr>
+  </tbody>
+</table></div>
+<p>To keep the important part of a photo visible, set its <a href="https://help.shopify.com/en/manual/online-store/images/theme-images" rel="nofollow">focal point</a>. Select the photo in the editor or under <strong>Content &gt; Files</strong>, then click the part that must stay visible.</p>
+
+<h2 id="product-blocks">Blocks of the product page</h2>
+<p>Open a product in the theme editor and select <strong>Product</strong> to add, hide or move blocks. Specifications, Size drawing, Downloads and some other blocks can be placed next to the images or below them. Blocks from your apps can be added, too.</p>
+<div class="table" tabindex="0" role="region" aria-label="Blocks of the product page"><table>
+  <thead><tr><th scope="col">Block</th><th scope="col">What it does</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Label</th><td>Shows the product type or the vendor.</td></tr>
+    <tr><th scope="row">Title, Price, SKU, Description</th><td>Show the details of the product and of the chosen variant.</td></tr>
+    <tr><th scope="row">Variant picker</th><td>Shows options as buttons or dropdowns. Options with swatches always show their colors or images.</td></tr>
+    <tr><th scope="row">Buy buttons</th><td>Quantity and add to cart. You can also show accelerated checkout buttons, recipient details for gift cards, and the room field.</td></tr>
+    <tr><th scope="row">Delivery details</th><td>Shows the lead time, a line of your own text, and links to your shipping and refund policies.</td></tr>
+    <tr><th scope="row">Pickup availability</th><td>Shows where the product can be picked up.</td></tr>
+    <tr><th scope="row">Specifications</th><td>Lists the <a href="#fields">product fields</a>.</td></tr>
+    <tr><th scope="row">Volume pricing</th><td>Shows the prices for larger quantities to company customers.</td></tr>
+    <tr><th scope="row">Size drawing</th><td>Draws the product with measured lines.</td></tr>
+    <tr><th scope="row">Downloads</th><td>Lists the files from the Downloads field, and one more file for all products if you add it.</td></tr>
+    <tr><th scope="row">Spec sheet button</th><td>Opens the spec sheet.</td></tr>
+    <tr><th scope="row">Text, Image, Collapsible row</th><td>Hold your own content, such as delivery and returns.</td></tr>
+    <tr><th scope="row">Complementary products</th><td>Shows products that you choose in the app Search &amp; Discovery.</td></tr>
+    <tr><th scope="row">Share</th><td>Opens the share menu on phones, or copies the link.</td></tr>
+    <tr><th scope="row">Custom Liquid</th><td>For code from an app or a developer.</td></tr>
+  </tbody>
+</table></div>
+<p>The section <strong>Product</strong> has its own settings. You choose how the images are arranged on large screens. You can also show or hide the path to the page, the product to scale after its images, and the add to cart bar.</p>
+<p>Images, videos and tables in a product description look as they do in Shopify's text editor. Wide tables can be scrolled on phones.</p>
+
+<h2 id="sections">All sections</h2>
+<p>Select <strong>Add section</strong> in the theme editor. You can use these sections on the home page and on most other pages.</p>
+<div class="table" tabindex="0" role="region" aria-label="All sections"><table>
+  <thead><tr><th scope="col">Section</th><th scope="col">Use it for</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Image with title block</th><td>A large opening image with a heading, buttons, two short notes and <a href="features.html#measured-lines">measured lines</a>. The text covers the lower edge of the image, or it is larger and below the image.</td></tr>
+    <tr><th scope="row">Slideshow</th><td>Up to six images with text. Automatic slides are off at first, and customers can pause them.</td></tr>
+    <tr><th scope="row">Featured collection</th><td>Products from one collection, as a grid or a carousel.</td></tr>
+    <tr><th scope="row">Featured product</th><td>One product with images, options and an add to cart button. It is built from blocks, including blocks from apps.</td></tr>
+    <tr><th scope="row">Collection list</th><td>Links to your collections.</td></tr>
+    <tr><th scope="row">True-scale line-up</th><td>Several products <a href="features.html#lineup">on one floor line</a>, all at the same scale and next to a person.</td></tr>
+    <tr><th scope="row">Project stories</th><td>Finished projects, with an image and a link for each. The first one can be larger than the others.</td></tr>
+    <tr><th scope="row">Shop the room</th><td>One photo with <a href="features.html#shop-the-room">numbered points</a> that lead to products.</td></tr>
+    <tr><th scope="row">Materials</th><td>Close-up images of a few <a href="features.html#materials">materials</a>, side by side or as a list.</td></tr>
+    <tr><th scope="row">Finish library</th><td>All <a href="features.html#finish-library">finishes</a>, with filters.</td></tr>
+    <tr><th scope="row">Trade accounts</th><td>Your offer and links for <a href="features.html#companies">companies</a>.</td></tr>
+    <tr><th scope="row">Quick order</th><td>A table for <a href="features.html#quick-order">ordering many products</a> at once.</td></tr>
+    <tr><th scope="row">Image with text, Rich text, Text columns</th><td>Your story, your services or information about delivery.</td></tr>
+    <tr><th scope="row">Video</th><td>A video from Shopify, YouTube or Vimeo. It loads only when it is played.</td></tr>
+    <tr><th scope="row">Questions and answers</th><td>Answers that open when they are selected.</td></tr>
+    <tr><th scope="row">Testimonials, Logo list</th><td>What customers say, and brands you work with. Use only real quotes, and logos that you may show.</td></tr>
+    <tr><th scope="row">Blog posts</th><td>The latest articles from one blog. The author and the number of comments can be shown, too.</td></tr>
+    <tr><th scope="row">Email signup</th><td>Adds customers to your email marketing list.</td></tr>
+    <tr><th scope="row">Contact form</th><td>Sends a message to your store's email address.</td></tr>
+    <tr><th scope="row">Custom section</th><td>Your own layout, <a href="#custom-section">built from blocks</a>.</td></tr>
+    <tr><th scope="row">Custom Liquid</th><td>Code from an app or a developer.</td></tr>
+  </tbody>
+</table></div>
+<p>Sections fill themselves with products and collections from your store until you choose others. Drawings take the place of photos until you add them.</p>
+
+<h2 id="custom-section">Blocks of the custom section</h2>
+<p>Add the <strong>Custom section</strong> and start from one of its four layouts: Custom section, Framed columns, Product to scale or Project facts. Then add, move or remove blocks. Blocks from your apps can be used, too.</p>
+<div class="table" tabindex="0" role="region" aria-label="Blocks of the custom section"><table>
+  <thead><tr><th scope="col">Block</th><th scope="col">What it does</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Heading, Text, Button, Image</th><td>The basics. Headings and texts come in different sizes, and images in different shapes. Use a small heading only below a larger one: screen readers treat it as a subheading.</td></tr>
+    <tr><th scope="row">Group</th><td>Holds other blocks, side by side or below each other, with or without a frame. Groups can be placed inside groups. <strong>Columns</strong> is a group with two columns.</td></tr>
+    <tr><th scope="row">Facts</th><td>A list with a label and a text in each row, such as Location and Completed.</td></tr>
+    <tr><th scope="row">Dimension line</th><td>A line with a short label, as on a working drawing.</td></tr>
+    <tr><th scope="row">Product to scale</th><td>One product next to a person.</td></tr>
+  </tbody>
+</table></div>
+<p>To use the section as a banner, choose an image under <strong>Background</strong>. <strong>Color over the image</strong> keeps the text easy to read.</p>
+
+<h2 id="settings">Theme settings</h2>
+<p>Open them with the gear icon in the theme editor. They apply to the whole store.</p>
+<h3>Logo, colors and fonts</h3>
+<div class="table" tabindex="0" role="region" aria-label="Settings for the logo, colors and fonts"><table>
+  <thead><tr><th scope="col">Setting</th><th scope="col">What it does</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Logo</th><td>Shown in the header. Without a logo, your store name is shown.</td></tr>
+    <tr><th scope="row">Logo for dark backgrounds</th><td>Shown in the footer. When it is empty, the main logo is used.</td></tr>
+    <tr><th scope="row">Logo width, Favicon</th><td>The size of the logo, and the small picture in the browser tab.</td></tr>
+    <tr><th scope="row">Palette</th><td>Ten colors. All color schemes are made from them.</td></tr>
+    <tr><th scope="row">Color schemes</th><td>Six combinations of these colors for background, text, lines and buttons. Each section uses one of them.</td></tr>
+    <tr><th scope="row">Page color scheme</th><td>The scheme for product, collection, cart and content pages.</td></tr>
+    <tr><th scope="row">Headings, Body</th><td>The fonts for headings and texts, and their size.</td></tr>
+  </tbody>
+</table></div>
+<div class="note"><p>If you change colors, keep a strong contrast between text and background, so that everyone can read your store.</p></div>
+<h3>Layout and corners</h3>
+<div class="table" tabindex="0" role="region" aria-label="Settings for the layout and corners"><table>
+  <thead><tr><th scope="col">Setting</th><th scope="col">What it does</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Page width</th><td>How wide the content gets on large screens: Narrow, Medium or Wide.</td></tr>
+    <tr><th scope="row">Side margin</th><td>The empty space at the left and right edge of the page.</td></tr>
+    <tr><th scope="row">Space above and below sections</th><td>More space looks calm. Less space shows more at once.</td></tr>
+    <tr><th scope="row">Buttons and fields, Images and cards</th><td>How round the corners are. 0 makes them sharp.</td></tr>
+  </tbody>
+</table></div>
+<h3>Product cards</h3>
+<div class="table" tabindex="0" role="region" aria-label="Settings for product cards"><table>
+  <thead><tr><th scope="col">Setting</th><th scope="col">What it does</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Style</th><td>Joined sheet connects the cards with thin lines. Open leaves space between them.</td></tr>
+    <tr><th scope="row">Image shape</th><td>Portrait, Square or Landscape, the same for all photos.</td></tr>
+    <tr><th scope="row">Image fit</th><td>Fill the frame cuts each photo to the shape. Show the whole image cuts nothing, but leaves space around the photo.</td></tr>
+    <tr><th scope="row">Blend white photo backgrounds</th><td>White around a product takes the color of the card, so that no white box is visible.</td></tr>
+    <tr><th scope="row">Show more photos</th><td>Customers see up to three photos without opening the product.</td></tr>
+    <tr><th scope="row">Show the product to scale after its photos</th><td>The last picture shows the product <a href="features.html#person">next to a person</a>.</td></tr>
+    <tr><th scope="row">Show product type, availability, SKU, swatches, dimensions and lead time</th><td>Each of these facts can be shown or hidden.</td></tr>
+    <tr><th scope="row">Show add to cart button</th><td>Customers add a product without opening it. For products with options, the button leads to the product page.</td></tr>
+  </tbody>
+</table></div>
+<h3>Size and scale</h3>
+<div class="table" tabindex="0" role="region" aria-label="Settings for size and scale"><table>
+  <thead><tr><th scope="col">Setting</th><th scope="col">What it does</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Units</th><td>Millimeters, Centimeters or Inches. Customers can switch between metric units and inches.</td></tr>
+    <tr><th scope="row">Show a person for comparison</th><td>The person in all drawings.</td></tr>
+    <tr><th scope="row">Height of the person</th><td>From 1500 to 2000 mm. The text below the drawings changes with it.</td></tr>
+    <tr><th scope="row">Blend white drawing backgrounds</th><td>White paper around a drawing takes the color of the page. If your drawings are transparent, turn it off: their colors then stay exactly the same.</td></tr>
+    <tr><th scope="row">Show space check</th><td>Customers can enter the size of their space and see <a href="features.html#space">what fits</a>.</td></tr>
+  </tbody>
+</table></div>
+<h3>Cart, social media, animations and companies</h3>
+<div class="table" tabindex="0" role="region" aria-label="Other theme settings"><table>
+  <thead><tr><th scope="col">Setting</th><th scope="col">What it does</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">After adding a product</th><td>Opens the cart at the side, or goes to the cart page.</td></tr>
+    <tr><th scope="row">Social media</th><td>Links to your profiles. The footer shows the ones you fill in.</td></tr>
+    <tr><th scope="row">Show animations</th><td>Turns all movement on or off. For customers who prefer less motion, it is always off.</td></tr>
+    <tr><th scope="row">Show company name in the header</th><td>Customers who sign in for a <a href="features.html#companies">company</a> see which account they are using.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="header">Header and footer</h2>
+<h3>Header</h3>
+<ul>
+  <li><strong>Announcement bar</strong> is the line of text at the top of every page. Use it for one important message, such as your delivery times. Empty the text to hide the bar.</li>
+  <li><strong>Main menu</strong> can have up to three levels. You build it under <strong>Content &gt; Menus</strong>.</li>
+  <li><strong>Customer account menu</strong> belongs to the account icon. The icon opens a window by Shopify where customers sign in and find their orders. It uses the fonts and colors of your theme. To hide the icon, turn off sign-in links under <strong>Settings &gt; Customer accounts</strong>.</li>
+  <li><strong>Collections</strong>, in the part Search, are shown before a customer starts typing. If you choose none, the first collections of your store are used. The empty cart, the search page and the page for wrong addresses work the same way.</li>
+  <li><strong>Main menu image</strong> is a block that adds a picture to a submenu.</li>
+  <li>On large screens, the logo can be on the left or in the middle. You can also keep the header visible while customers scroll.</li>
+</ul>
+<h3>Footer</h3>
+<ul>
+  <li>Add <strong>Footer menu</strong> and <strong>Text</strong> blocks for the columns, for example with your address and opening hours.</li>
+  <li>You can also show the email signup, social media icons, payment icons, the Follow on Shop button and your store name in large letters. The Follow on Shop button needs Shop Pay.</li>
+  <li>The bottom bar links to your policies. They appear by themselves once you write them under <strong>Settings &gt; Policies</strong>. A policy that is already in a footer menu above is not shown twice. The policy links and the Powered by Shopify link can be turned off here.</li>
+  <li>Country and language selectors appear when your store sells to several countries or in several languages.</li>
+</ul>
+
+<h2 id="collection-cart">Collection and cart</h2>
+<h3>Collection</h3>
+<ul>
+  <li><strong>Links to other collections</strong>: the menu for the <a href="features.html#collections">links above the heading</a>. Clear it to hide them.</li>
+  <li><strong>Show filters</strong> and <strong>Filter position on large screens</strong>: next to the products or in a drawer.</li>
+  <li><strong>Products per page</strong> and <strong>Show grid, list and scale switch</strong>.</li>
+</ul>
+<p>Products with several prices show the lowest and the highest one.</p>
+<h3>Cart</h3>
+<ul>
+  <li><strong>Show order note</strong> and <strong>Show project reference field</strong>: two fields that are saved with the order.</li>
+  <li><strong>Show schedule view</strong> and <strong>Show prices in the schedule</strong>: the <a href="features.html#rooms">room schedule</a>.</li>
+</ul>
+
+<h2 id="other-pages">Other pages</h2>
+<p>Open them with the menu at the top of the theme editor.</p>
+<div class="table" tabindex="0" role="region" aria-label="Settings of other pages"><table>
+  <thead><tr><th scope="col">Page</th><th scope="col">What you can change</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Password</th><td>The page that visitors see before your store opens: a picture, a heading and an email signup, so that people can leave their address. The message comes from <strong>Online Store &gt; Preferences</strong>.</td></tr>
+    <tr><th scope="row">Blogs and blog posts</th><td>Whether the author and the number of comments are shown. You can also show up to four products below a post. Posts with the same template show the same products, so create a template for each post that needs its own.</td></tr>
+    <tr><th scope="row">Search and 404 page</th><td>The collections that help customers when nothing was found.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="languages">Languages and wording</h2>
+<p>To change words such as "Add to cart", go to <strong>Online Store &gt; Themes</strong>, open the menu next to Talima and select <strong>Edit default theme content</strong>. Shopify explains it on the page <a href="https://help.shopify.com/en/manual/online-store/themes/customizing-themes/language/change-wording" rel="nofollow">Change the wording</a>.</p>
+<p>The theme is supplied in English. To translate your store, use Shopify's free app <a href="https://apps.shopify.com/translate-and-adapt" rel="nofollow">Translate &amp; Adapt</a>.</p>
+
+<h2 id="updates">Updates and code</h2>
+<p>When a new version is available, Shopify shows a notice in your list of themes. The new version is added as a separate copy that is not published, so you can check it first.</p>
+<div class="note"><p><strong>Duplicate your theme before you edit code.</strong> Go to Online Store &gt; Themes, open the menu next to Talima and select Duplicate. Changes to the code are not covered by our support and can make updates harder. For custom work, we suggest hiring a <a href="https://www.shopify.com/partners/directory" rel="nofollow">Shopify Partner</a>.</p></div>
+</main>
+</div>
+<footer class="site-footer"><p>Help pages for Talima, a theme for Shopify stores that sell furniture, lighting and materials. <a href="support.html">Contact support</a></p></footer>
+</body>
+</html>

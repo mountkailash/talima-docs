@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Questions about Talima</title>
+  <meta name="description" content="Answers to common questions about the Shopify theme Talima, and what our support covers.">
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div><a class="brand" href="index.html">Talima</a><nav aria-label="Help pages"><a href="index.html">Setup guide</a><a href="features.html">Features</a><a href="reference.html">Reference</a><a href="questions.html" aria-current="page">Questions</a><a href="support.html">Support</a></nav></div></header>
+<div class="layout">
+<nav aria-label="On this page">
+<details class="contents" open>
+  <summary>On this page</summary>
+  <ol>
+    <li><a href="#sizes">Sizes and drawings</a></li>
+    <li><a href="#products">Products and collections</a></li>
+    <li><a href="#pages">Pages, menu and cart</a></li>
+    <li><a href="#theme">The theme</a></li>
+    <li><a href="#support-policy">What our support covers</a></li>
+  </ol>
+</details>
+</nav>
+<script>if (matchMedia("(max-width: 56rem)").matches) document.querySelector(".contents").open = false;</script>
+<main id="main">
+<h1>Questions and answers</h1>
+<p class="lead">Something does not look the way you expect? The answer is probably here.</p>
+<p>Your question is not on this page? <a href="support.html">Write to us</a>. We reply within two business days.</p>
+
+<h2 id="sizes">Sizes and drawings</h2>
+<details class="answer"><summary>Why is a product fact not showing?</summary><p>Look at the namespace and key of the field. It must be exactly as in the <a href="reference.html#fields">list of product fields</a>, for example <code>specifications.width</code>. The theme does not use a field called <code>custom.width</code>. Also check that the block is not hidden in the theme editor.</p></details>
+<details class="answer"><summary>I saved a field with the wrong key. What now?</summary><p>The key cannot be changed later. Create the field again with the right key and enter the values there. Then delete the wrong field.</p></details>
+<details class="answer"><summary>Why is a product not drawn at its real size?</summary><p>The drawing needs a width and a height. The depth is optional. For product cards, also check that <strong>Show the product to scale after its photos</strong> is on under <strong>Theme settings &gt; Product cards</strong>. On a collection page where no product has a size, To scale and Check your space stay hidden.</p></details>
+<details class="answer"><summary>Why do I see a plain box instead of my product?</summary><p>The size is there, but the drawing is missing. <a href="index.html#step-6">Step 6 of the setup guide</a> shows how to make one from a photo.</p></details>
+<details class="answer"><summary>Why does a lamp stand on the floor in the drawing?</summary><p>Its product type does not say where it belongs. Write <code>table</code>, <code>wall</code> or <code>ceiling</code> in the field <a href="reference.html#mounting">Mounting</a>.</p></details>
+<details class="answer"><summary>Why does a drawing look stretched or too small?</summary><p>The picture has empty space around the product, or its shape does not match the width and the height you entered. Crop the picture close to the product and check both numbers.</p></details>
+<details class="answer"><summary>Do I need drawings from an architect?</summary><p>No. A photo of the product without its background is enough, and you can make it in your Shopify admin. You can also begin with your most important products and add more later.</p></details>
+
+<h2 id="products">Products and collections</h2>
+<details class="answer"><summary>Why are there no filters?</summary><p>Set up filters in Shopify's free app <a href="https://apps.shopify.com/search-and-discovery" rel="nofollow">Search &amp; Discovery</a>. In the theme editor, open a collection, select <strong>Collection</strong> and check that <strong>Show filters</strong> is on.</p></details>
+<details class="answer"><summary>Why does a product say Made to order?</summary><p>Its stock is 0, but it can still be ordered. The table under <a href="features.html#availability">Availability and labels</a> shows when each text appears.</p></details>
+<details class="answer"><summary>Why are the fast checkout buttons not showing?</summary><p>They appear only for payment methods that are active in your store and that the customer's browser supports.</p></details>
+<details class="answer"><summary>Can customers save products to a list or compare them?</summary><p>These features are not part of the theme. You can add them with an app from the Shopify App Store.</p></details>
+
+<h2 id="pages">Pages, menu and cart</h2>
+<details class="answer"><summary>Why do all my project pages show the same photo?</summary><p>They share one template. <a href="features.html#projects">Create a template for each project.</a></p></details>
+<details class="answer"><summary>Why can I not find the template for my page?</summary><p>Shopify lists only the templates of the published theme. If Talima is not published yet, create the page now and choose its template after you publish.</p></details>
+<details class="answer"><summary>Why is my menu picture not showing?</summary><p>The field <strong>Main menu item</strong> must match the name in your menu exactly, and that menu item needs a submenu.</p></details>
+<details class="answer"><summary>Why do I not see the room schedule?</summary><p>Turn on <strong>Show schedule view</strong> in the <strong>Cart</strong> section, and add at least one product to the cart.</p></details>
+<details class="answer"><summary>I only sell to homes. Can I leave out rooms and trade features?</summary><p>Yes. Turn off <strong>Show room field</strong>, <strong>Show schedule view</strong> and <strong>Show project reference field</strong>, and remove the section <strong>Trade accounts</strong>.</p></details>
+
+<h2 id="theme">The theme</h2>
+<details class="answer"><summary>Do I need an app?</summary><p>No. Everything in this guide is part of the theme, except for filters and hand-picked matching products. You set those up in Shopify's free app Search &amp; Discovery.</p></details>
+<details class="answer"><summary>Do the images in the demo store come with the theme?</summary><p>No. Add your own images. Shopify's <a href="https://www.shopify.com/stock-photos" rel="nofollow">free image library</a> is a good place to start.</p></details>
+<details class="answer"><summary>Can I use Talima in more than one store?</summary><p>Each store needs its own license from the Shopify Theme Store.</p></details>
+<details class="answer"><summary>What happens to my settings when there is an update?</summary><p>Your store does not change until you want it to. Shopify adds the new version as a separate copy. <a href="reference.html#updates">More about updates</a></p></details>
+
+<h2 id="support-policy">What our support covers</h2>
+<p>Support is free for everyone who uses the theme. We reply within two business days.</p>
+<div class="table" tabindex="0" role="region" aria-label="What our support covers"><table>
+  <thead><tr><th scope="col">Included</th><th scope="col">Not included</th></tr></thead>
+  <tbody>
+    <tr><td>Questions about setting up and using the theme</td><td>Custom design or code</td></tr>
+    <tr><td>Fixing faults in the original theme</td><td>Faults that come from edited code</td></tr>
+    <tr><td></td><td>Setting up or fixing apps</td></tr>
+    <tr><td></td><td>Your Shopify account, payments or billing: <a href="https://help.shopify.com" rel="nofollow">Shopify Support</a> can answer these questions</td></tr>
+  </tbody>
+</table></div>
+<p><a href="support.html">Contact support</a></p>
+</main>
+</div>
+<footer class="site-footer"><p>Help pages for Talima, a theme for Shopify stores that sell furniture, lighting and materials. <a href="support.html">Contact support</a></p></footer>
+</body>
+</html>
