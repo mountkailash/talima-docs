@@ -270,6 +270,16 @@ function boxAround(data, w, h) {
   return first(rows) < 0 || first(columns) < 0 ? null : { x: first(columns), y: first(rows), w: last(columns) - first(columns) + 1, h: last(rows) - first(rows) + 1 };
 }
 
+/* The cable of a hanging lamp: how many rows at the top are very narrow */
+function cableLength(data, w, box) {
+  for (let y = 0; y < box.h * 0.8; y++) {
+    let first = -1, last = -1;
+    for (let x = box.x; x < box.x + box.w; x++) if (data[((y + box.y) * w + x) * 4 + 3] > 110) { if (first < 0) first = x; last = x; }
+    if (last - first + 1 > box.w * 0.06) return y;
+  }
+  return 0;
+}
+
 /* ---------- The look of a drawing: few flat colors with smooth edges ---------- */
 
 function flatten(data, w, h, count = 9) {
@@ -323,7 +333,7 @@ if (maker) {
   const $ = (name) => maker.querySelector(`[data-${name}]`);
   const canvas = $('canvas'), pen = canvas.getContext('2d', { willReadFrequently: true }), status = $('status');
   const PLACES = { floor: 0, table: 740, wall: 1300, ceiling: 1650 };
-  let source, name = 'product', w, h, original, lab, keep, forced, cut, result, box, undo = [], busy = false, transparent = false;
+  let source, name = 'product', w, h, original, lab, keep, forced, cut, result, box, undo = [], busy = false, transparent = false, hangs = false, cable = 0;
 
   const say = (text) => { status.textContent = text; };
   const pause = () => new Promise((done) => requestAnimationFrame(() => setTimeout(done)));
@@ -343,9 +353,12 @@ if (maker) {
   function finish() {
     $('result').hidden = !box;
     if (!box) { say('Nothing is left. Move the slider to the left, or undo the last step.'); return; }
-    const c = document.createElement('canvas'); c.width = box.w; c.height = box.h;
-    const x = c.getContext('2d'); let part = pen.getImageData(box.x, box.y, box.w, box.h);
-    if (maker.querySelector('[name=look]:checked').value === 'drawing') part = new ImageData(flatten(part.data, box.w, box.h), box.w, box.h);
+    /* The theme draws the cable of a hanging lamp itself. */
+    hangs = $('place').value === 'ceiling'; cable = hangs ? cableLength(cut, w, box) : 0;
+    const height = box.h - cable;
+    const c = document.createElement('canvas'); c.width = box.w; c.height = height;
+    const x = c.getContext('2d'); let part = pen.getImageData(box.x, box.y + cable, box.w, height);
+    if (maker.querySelector('[name=look]:checked').value === 'drawing') part = new ImageData(flatten(part.data, box.w, height), box.w, height);
     x.putImageData(part, 0, 0);
     result = c; $('preview-image').src = c.toDataURL('image/png');
     measure();
@@ -400,7 +413,16 @@ if (maker) {
   $('file').addEventListener('change', (e) => { open(e.target.files[0]); e.target.value = ''; });
   const drop = $('drop');
   for (const type of ['dragover', 'dragleave', 'drop']) drop.addEventListener(type, (e) => { e.preventDefault(); drop.classList.toggle('is-over', type === 'dragover'); if (type === 'drop') open(e.dataTransfer.files[0]); });
-  $('example').addEventListener('click', async () => { if (busy) return; say('Loading the example…'); const r = await fetch('images/example-stool.jpg'); await open(new File([await r.blob()], 'example-stool.jpg', { type: 'image/jpeg' })); $('width').value = 430; $('height').value = 650; $('unit').value = '1'; measure(); });
+  $('example').addEventListener('click', async () => {
+    if (busy) return;
+    say('Loading the example…');
+    let file;
+    try { file = new File([await (await fetch('images/example-stool.jpg')).blob()], 'example-stool.jpg', { type: 'image/jpeg' }); } catch { say('The example could not be loaded. Please choose a photo of your own.'); return; }
+    $('place').value = 'floor';
+    await open(file);
+    $('width').value = 430; $('height').value = 650; $('unit').value = '1';
+    measure();
+  });
 
   const remember = () => { undo.push(forced.slice()); if (undo.length > 20) undo.shift(); $('undo').disabled = false; };
   $('undo').addEventListener('click', () => { if (!undo.length) return; forced = undo.pop(); $('undo').disabled = !undo.length; paint(); say('Last step undone.'); });
@@ -444,7 +466,11 @@ if (maker) {
   canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
   for (const radio of maker.querySelectorAll('[name=tool]')) radio.addEventListener('change', () => { $('brush-field').hidden = tool() === 'area'; canvas.classList.toggle('is-brush', tool() !== 'area'); });
   for (const radio of maker.querySelectorAll('[name=look]')) radio.addEventListener('change', async () => { if (!box) return; say('Working…'); await pause(); finish(); say('Done.'); });
-  for (const field of ['width', 'height', 'unit', 'place']) $(field).addEventListener('input', measure);
+  for (const field of ['width', 'height', 'unit']) $(field).addEventListener('input', measure);
+  $('place').addEventListener('input', async () => {
+    if (!box || ($('place').value === 'ceiling') === hangs) { measure(); return; }
+    say('Working…'); await pause(); finish(); say(cable ? 'The cable is cut off, because the theme draws it itself.' : 'Done.');
+  });
 
   $('download').addEventListener('click', () => { if (!result) return; result.toBlob((blob) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${name}-drawing.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); say(`Saved as ${name}-drawing.png in your downloads.`); }, 'image/png'); });
 }
