@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Make a drawing from a photo – Talima</title>
+  <meta name="description" content="Turn a product photo into a drawing for the Shopify theme Talima, step by step and for free. The drawing maker works in your browser.">
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div><a class="brand" href="index.html">Talima</a><nav aria-label="Help pages"><a href="index.html">Setup guide</a><a href="drawing.html" aria-current="page">Drawings</a><a href="features.html">Features</a><a href="reference.html">Reference</a><a href="questions.html">Questions</a><a href="support.html">Support</a></nav></div></header>
+<div class="layout">
+<nav aria-label="On this page">
+<details class="contents" open>
+  <summary>On this page</summary>
+  <ol>
+    <li><a href="#photo">Choose the right photo</a></li>
+    <li><a href="#maker">Drawing maker</a></li>
+    <li><a href="#any-photo">Any other photo</a></li>
+    <li><a href="#add">Add the drawing to your product</a></li>
+    <li><a href="#wrong">If something looks wrong</a></li>
+  </ol>
+</details>
+</nav>
+<script>if (matchMedia("(max-width: 56rem)").matches) document.querySelector(".contents").open = false;</script>
+<main id="main">
+<h1>Make a drawing from a photo</h1>
+<p class="lead">A drawing shows your real product at its real size, next to a person. You need one photo and the drawing maker on this page. It is free, and your photo never leaves your computer.</p>
+<div class="pair three">
+  <figure><img src="images/draw-photo.webp" width="480" height="640" alt="A photo of a black stool in front of a gray wall" loading="lazy"><figcaption>1. Your photo</figcaption></figure>
+  <figure><img src="images/draw-result.webp" width="600" height="800" alt="The same stool as a drawing, without the wall" loading="lazy"><figcaption>2. Your drawing</figcaption></figure>
+  <figure><img src="images/draw-scale.webp" width="600" height="800" alt="The stool in the store, next to a person who is 1700 millimeters tall" loading="lazy"><figcaption>3. In your store</figcaption></figure>
+</div>
+<p>A product without a drawing works, too: the theme then shows a plain box in the right size. Start with your most important products.</p>
+
+<h2 id="photo">Choose the right photo</h2>
+<p>The photo decides how good the drawing gets. Look for these three things:</p>
+<ol>
+  <li><strong>Straight from the front.</strong> The camera is at the height of the product, not above it.</li>
+  <li><strong>The whole product.</strong> No leg and no corner is cut off or hidden.</li>
+  <li><strong>A plain background.</strong> A wall or white paper in one color, clearly lighter or darker than the product.</li>
+</ol>
+<div class="pair four">
+  <figure><img src="images/draw-photo.webp" width="480" height="640" alt="A black stool, complete and seen from the front, before a plain wall" loading="lazy"><figcaption><strong class="yes">Good.</strong> Complete, from the front, plain wall</figcaption></figure>
+  <figure><img src="images/draw-above.webp" width="480" height="640" alt="A yellow sofa seen from above" loading="lazy"><figcaption><strong>Not good.</strong> Seen from above</figcaption></figure>
+  <figure><img src="images/draw-cut.webp" width="480" height="640" alt="The upper half of a leather bar stool" loading="lazy"><figcaption><strong>Not good.</strong> The legs are cut off</figcaption></figure>
+  <figure><img src="images/draw-busy.webp" width="480" height="640" alt="A desk lamp above a table with a plant" loading="lazy"><figcaption><strong>More work.</strong> Things around the product: <a href="#any-photo">do this first</a></figcaption></figure>
+</div>
+<p>Manufacturers often have such photos. Ask for a "cut-out" or a "front view": both are perfect.</p>
+
+<h2 id="maker">Drawing maker</h2>
+<div class="maker" data-maker>
+  <div class="maker-drop" data-drop>
+    <p><label class="button">Choose a photo<input type="file" accept="image/png,image/jpeg,image/webp" data-file></label> <span>or drop it here.</span></p>
+    <p>No photo at hand? <button type="button" class="link" data-example>Try it with an example</button></p>
+  </div>
+  <p class="maker-status" role="status" data-status></p>
+  <div class="maker-work" data-work hidden>
+    <div class="maker-edit">
+      <h3>1. Check the edges</h3>
+      <canvas data-canvas width="400" height="500" role="img" aria-label="Your product without its background"></canvas>
+      <p class="maker-field"><label for="maker-amount">How much background to remove</label><input id="maker-amount" type="range" min="0" max="100" step="5" value="30" data-amount><span class="maker-ends" aria-hidden="true"><span>Less</span><span>More</span></span></p>
+      <fieldset><legend>Correct it by hand</legend>
+        <label><input type="radio" name="tool" value="area" checked> Click an area to remove it</label>
+        <label><input type="radio" name="tool" value="erase"> Erase with a brush</label>
+        <label><input type="radio" name="tool" value="restore"> Bring back with a brush</label>
+      </fieldset>
+      <p class="maker-field" data-brush-field hidden><label for="maker-brush">Size of the brush</label><input id="maker-brush" type="range" min="1" max="100" value="25" data-brush></p>
+      <p><button type="button" class="button is-plain" data-undo disabled>Undo</button></p>
+    </div>
+    <div class="maker-result" data-result>
+      <h3>2. Choose the look</h3>
+      <fieldset class="is-row"><legend hidden>Look</legend>
+        <label><input type="radio" name="look" value="drawing" checked> Drawing</label>
+        <label><input type="radio" name="look" value="photo"> Photo</label>
+      </fieldset>
+      <h3>3. Enter the size</h3>
+      <div class="maker-size">
+        <p><label for="maker-width">Width</label><input id="maker-width" type="number" min="1" step="any" inputmode="decimal" data-width></p>
+        <p><label for="maker-height">Height</label><input id="maker-height" type="number" min="1" step="any" inputmode="decimal" data-height></p>
+        <p><label for="maker-unit">Unit</label><select id="maker-unit" data-unit><option value="1">mm</option><option value="10">cm</option><option value="25.4">inches</option></select></p>
+        <p><label for="maker-place">Place</label><select id="maker-place" data-place><option value="floor">On the floor</option><option value="table">On a table</option><option value="ceiling">From the ceiling</option><option value="wall">On the wall</option></select></p>
+      </div>
+      <p class="maker-shape" data-shape></p>
+      <div class="maker-scene" data-scene hidden>
+        <svg viewBox="0 0 460 1700" aria-hidden="true"><path d="M230 0C272 0 300 40 300 98C300 142 284 178 260 200L262 238C268 262 306 270 350 286C402 304 420 336 426 396C438 520 446 640 450 760C452 806 450 846 440 872C430 896 410 892 406 866L398 772C390 672 376 590 360 500C356 580 360 660 366 740C374 840 372 940 364 1040L340 1360L326 1610C340 1634 366 1650 372 1672C376 1690 364 1700 344 1700L272 1700C258 1700 250 1692 250 1676L250 1600L240 1200L233 930L227 930L220 1200L210 1600L210 1676C210 1692 202 1700 188 1700L116 1700C96 1700 84 1690 88 1672C94 1650 120 1634 134 1610L120 1360L96 1040C88 940 86 840 94 740C100 660 104 580 100 500C84 590 70 672 62 772L54 866C50 892 30 896 20 872C10 846 8 806 10 760C14 640 22 520 34 396C40 336 58 304 110 286C154 270 192 262 198 238L200 200C176 178 160 142 160 98C160 40 188 0 230 0Z"/></svg>
+        <span class="maker-item"><img data-preview-image src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Your product next to a person who is 1700 mm tall"></span>
+      </div>
+      <h3>4. Save it</h3>
+      <p><button type="button" class="button" data-download>Download the drawing</button></p>
+    </div>
+  </div>
+  <noscript><p>The drawing maker needs JavaScript. You can also <a href="#any-photo">make the drawing in Shopify</a>.</p></noscript>
+</div>
+<h3 id="how">How to use it</h3>
+<ol>
+  <li><strong>Choose a photo.</strong> The background disappears by itself, and the picture is cropped close to the product.</li>
+  <li><strong>Look at the edges.</strong> Is some background left? Move the slider to the right, or click the area. Is a part of the product missing? Move the slider to the left, or bring it back with the brush.</li>
+  <li><strong>Erase what does not belong to the product:</strong> its shadow on the floor, or a plant beside it.</li>
+  <li><strong>Choose the look.</strong> "Drawing" makes calm, even colors. "Photo" keeps every detail. Use the same look for all products: then they fit together.</li>
+  <li><strong>Enter the width and the height, and choose the place.</strong> You see your product next to a person, as in your store. For a lamp that hangs from the ceiling, the cable is cut off, because the theme draws it itself.</li>
+  <li><strong>Download the drawing.</strong> It is a .png file with a transparent background.</li>
+</ol>
+
+<h2 id="any-photo">Any other photo</h2>
+<p>Is there a room, a plant or a table around the product? Let Shopify remove it first. Its <a href="https://help.shopify.com/en/manual/shopify-admin/productivity-tools/media-editor" rel="nofollow">media editor</a> recognizes products in front of any background.</p>
+<ol>
+  <li>In your Shopify admin, go to <strong>Content &gt; Files</strong> and open the photo. Click it to open the media editor.</li>
+  <li>Select <a href="https://help.shopify.com/en/manual/ai-powered-tools/shopify-magic/media-generation" rel="nofollow">Color background</a>. If a part of the product is missing, correct the selection.</li>
+  <li>Choose <strong>transparent</strong> as the color.</li>
+  <li>Select <strong>Save as new</strong>, not Save. This makes a new .png file, and your photo stays as it is.</li>
+  <li>Download the new file, and choose it in the <a href="#maker">drawing maker</a>. It crops the picture and shows you the size.</li>
+</ol>
+
+<h2 id="add">Add the drawing to your product</h2>
+<ol>
+  <li>In your Shopify admin, open the product and scroll down to <strong>Metafields</strong>.</li>
+  <li>Select the field <strong>Drawing</strong>, upload the new file and choose it. Is there no such field? <a href="index.html#step-4">Create it first</a>.</li>
+  <li>Check <strong>Width</strong> and <strong>Height</strong>. They must be the same numbers as in the drawing maker.</li>
+  <li>Save.</li>
+</ol>
+<p class="done"><span><strong>Finished when</strong> the last picture on the product card shows your product next to a person.</span></p>
+
+<h2 id="wrong">If something looks wrong</h2>
+<div class="table" tabindex="0" role="region" aria-label="Problems with drawings"><table>
+  <thead><tr><th scope="col">What you see</th><th scope="col">What to do</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">The drawing maker removes a part of the product</th><td>The part has the same color as the wall. Move the slider to the left, or bring the part back with the brush. A photo in front of a darker or lighter wall works best.</td></tr>
+    <tr><th scope="row">The product is much too small in its frame</th><td>There is empty space around it in the picture. Make the drawing again: the drawing maker crops it.</td></tr>
+    <tr><th scope="row">The product looks too wide or too tall</th><td>The numbers and the picture do not match. Measure again, or use a photo taken straight from the front.</td></tr>
+    <tr><th scope="row">There is a black or white box around the product</th><td>The file is a .jpg, which cannot be transparent. Use the .png file from the drawing maker.</td></tr>
+    <tr><th scope="row">The colors are darker than in the photo</th><td>Turn off <strong>Blend white drawing backgrounds</strong> under <strong>Theme settings &gt; Size and scale</strong>.</td></tr>
+    <tr><th scope="row">A lamp stands on the floor instead of hanging</th><td>Fill in the field <a href="reference.html#mounting">Mounting</a>.</td></tr>
+    <tr><th scope="row">There is still a plain box</th><td>The field Drawing is empty, or its key is wrong. It must be <code>specifications.<wbr>drawing</code>.</td></tr>
+  </tbody>
+</table></div>
+<p>Do you need help? <a href="support.html">Write to us.</a></p>
+<script src="drawing-maker.js" defer></script>
+</main>
+</div>
+<footer class="site-footer"><p>Help pages for Talima, a theme for Shopify stores that sell furniture, lighting and materials. <a href="support.html">Contact support</a></p></footer>
+</body>
+</html>
